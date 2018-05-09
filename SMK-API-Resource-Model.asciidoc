@@ -547,3 +547,70 @@ Some tools have specialized configurations in addition to the default tool confi
 |Allow zooming by holding control, clicking, and dragging a box
 
 |===
+
+== Query Configuration Model:
+
+|===
+|Path|Type|Required|Description
+
+|`id`
+|`String`
+|`True`
+|The Query ID
+
+|`title`
+|`String`
+|`True`
+|The Query display title
+
+|`description`
+|`String`
+|`True`
+|The Query display description
+
+|`parameters.[].id`
+|`String`
+|`True`
+|The Query parameter id
+
+|`parameters.[].title`
+|`String`
+|`True`
+|The Query parameter display title
+
+|`parameters.[].type`
+|`String`
+|`True`
+|The Query parameter type. This can be 'input' for a textbox, or 'select' for a select box
+
+|`parameters.[].choices`
+|`Key-Value pair <String, String>`
+|`False`
+|The the parameter type is 'select', the choices kvp array contains the choice ID and display values
+
+|`parameters.[].value`
+|`String`
+|`False`
+|The Query default value
+
+|`predicate.operator`
+|`String`
+|`True`
+|The Query predicate operation. This can be contains|equals|not|less-than|greater-than|ends-with|starts-with|and|or
+
+|`predicate.arguments.[].operand`
+|`String`
+|`True`
+|The Query predicates argument operand. This can be 'attribute' or 'parameter'
+
+|`predicate.arguments.[].id`
+|`String`
+|`True`
+|The Query predicates argument id. This is only used with parameter operands
+
+|`predicate.arguments.[].name`
+|`String`
+|`True`
+|The Query predicates argument attribute name. This is only used with attribute operands
+
+|===
