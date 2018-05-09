@@ -596,7 +596,7 @@ Some tools have specialized configurations in addition to the default tool confi
 |`predicate.operator`
 |`String`
 |`True`
-|The Query predicate operation. This can be contains|equals|not|less-than|greater-than|ends-with|starts-with|and|or
+|The Query predicate operation. This can be contains,equals,not,less-than,greater-than,ends-with,starts-with,and,or
 
 |`predicate.arguments.[].operand`
 |`String`
