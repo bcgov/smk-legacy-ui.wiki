@@ -105,11 +105,11 @@ The SMK API service tries to adhere as closely as possible to standard HTTP and 
 | Type | Link | Description
 
 |`{POST}` 
-|[/MapConfigurations/{ID}/Attachments/]
+|https://github.com/bcgov/smk/wiki/SMK-API-%7BPOST%7D----MapConfigurations--%7Bid%7D--Attachments--[/MapConfigurations/{ID}/Attachments/]
 |Create a new attachment for a map configuration
 
-|`{PUT}` 
-|[/MapConfigurations/{ID}/Attachments/{ATTACHMENT_ID}]
+|`{POST}` 
+|https://github.com/bcgov/smk/wiki/SMK-API-%7BPOST%7D--MapConfigurations-%7BID%7D-Attachments-%7BATTACHMENT_ID%7D[/MapConfigurations/{ID}/Attachments/{ATTACHMENT_ID}]
 |Replace an existing attachment with a new attachment document
 
 |`{GET}` 
