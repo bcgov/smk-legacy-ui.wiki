@@ -48,7 +48,13 @@ The SMK API service tries to adhere as closely as possible to standard HTTP and 
 |===
 
 = Endpoints
+|===
+| Type | Link | Description
 
-`{POST}` https://github.com/bcgov/smk/wiki/SMKS-API-%7BPOST%7D--MapConfiguration-[/MapConfiguration/]
+|`{POST}` 
+|https://github.com/bcgov/smk/wiki/SMKS-API-%7BPOST%7D--MapConfiguration-[/MapConfiguration/]
+|Create a new Map Configuration
+
+|===
 
 = Resources
