@@ -61,19 +61,31 @@ The SMK API service tries to adhere as closely as possible to standard HTTP and 
 
 |`{GET}` 
 |https://github.com/bcgov/smk/wiki/SMK-API-%7BGET%7D--MapConfigurations-%7BID%7D[/MapConfigurations/{ID}]
-|Fetch a map configuration document by ID
+|Fetch a map configuration document by ID. This will return the current editable version of a configuration. This will not return a published config
 
 |`{PUT}` 
 |https://github.com/bcgov/smk/wiki/SMK-API-%7BPUT%7D--MapConfigurations-%7BID%7D[/MapConfigurations/{ID}]
-|Update an editable (unpublished) map configuration document. 
+|Update an editable (unpublished) map configuration document
 
 |`{DELETE}` 
 |https://github.com/bcgov/smk/wiki/SMK-API-%7BDELETE%7D---MapConfigurations-%7BID%7D[/MapConfigurations/{ID}]
-|Delete an editable (unpublished) map configuration document. 
+|Delete an editable (unpublished) map configuration document
 
 |`{POST}` 
-|https://github.com/bcgov/smk/wiki/SMK-API-%7BPOST%7D--MapConfigurations-Published-%7BID%7D[/MapConfigurations/Published/{ID}]
+|https://github.com/bcgov/smk/wiki/SMK-API-%7BPOST%7D--MapConfigurations-Published-%7BID%7D[/MapConfigurations/Published/]
 |Publish a Map Configuration
+
+|`{GET}` 
+|https://github.com/bcgov/smk/wiki/SMK-API-%7BGET%7D---MapConfigurations-Published[/MapConfigurations/Published/]
+|Fetch a listing of all existing published map configurations. Editable configurations will not be returned
+
+|`{GET}` 
+|https://github.com/bcgov/smk/wiki/SMK-API-%7BGET%7D--MapConfigurations-Published-%7BID%7D[/MapConfigurations/Published/{ID}]
+|Fetch a published map configuration document by ID. This will return the current published version of a configuration. This will not return an edited config
+
+|`{DELETE}` 
+|https://github.com/bcgov/smk/wiki/SMK-API-%7BDELETE%7D---MapConfigurations-Published-%7BID%7D[/MapConfigurations/Published/{ID}]
+|Un-publish a published map configuration. This will not delete the existing editable configuration
 
 |===
 
