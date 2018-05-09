@@ -1,6 +1,6 @@
-== {PUT} MapConfiguration/{id} - Update a SMK Map Configuration (not for published configurations)
+== {PUT} /MapConfigurations/{id} - Update a SMK Map Configuration (not for published configurations)
 
-Executing a PUT at the MapConfiguration endpoint with the SMK id and a body containing the required changes will udpate the Map Configuration.
+Executing a PUT at the /MapConfigurations/{id} endpoint with the SMK id and a body containing the required changes will udpate the Map Configuration.
 
 NOTE: The document must include the correct "_rev" and "_id" system values. If these are missing, the update will fail. You can get the latest values by fetching the current resource from {GET} /MapConfigurations/{id} prior to updating
 
