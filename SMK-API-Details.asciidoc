@@ -48,6 +48,9 @@ The SMK API service tries to adhere as closely as possible to standard HTTP and 
 |===
 
 = Endpoints
+
+== Map Configuration Endpoints
+
 |===
 | Type | Link | Description
 
@@ -70,6 +73,13 @@ The SMK API service tries to adhere as closely as possible to standard HTTP and 
 |`{DELETE}` 
 |https://github.com/bcgov/smk/wiki/SMK-API-%7BDELETE%7D---MapConfigurations-%7BID%7D[/MapConfigurations/{ID}]
 |Delete an editable (unpublished) map configuration document
+
+|===
+
+== Published Map Configuration Endpoints
+
+|===
+| Type | Link | Description
 
 |`{POST}` 
 |https://github.com/bcgov/smk/wiki/SMK-API-%7BPOST%7D--MapConfigurations-Published-%7BID%7D[/MapConfigurations/Published/]
