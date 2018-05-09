@@ -58,3 +58,5 @@ The SMK API service tries to adhere as closely as possible to standard HTTP and 
 |===
 
 = Resources
+
+Complete resource model details https://github.com/bcgov/smk/wiki/SMK-API-Resource-Model[can be found here]
