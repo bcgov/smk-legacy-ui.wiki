@@ -99,6 +99,32 @@ The SMK API service tries to adhere as closely as possible to standard HTTP and 
 
 |===
 
+== Map Configuration Attachments Endpoints
+
+|===
+| Type | Link | Description
+
+|`{POST}` 
+|[/MapConfigurations/{ID}/Attachments/]
+|Create a new attachment for a map configuration
+
+|`{PUT}` 
+|[/MapConfigurations/{ID}/Attachments/{ATTACHMENT_ID}]
+|Replace an existing attachment with a new attachment document
+
+|`{GET}` 
+|https://github.com/bcgov/smk/wiki/SMK-API-%7BGET%7D---MapConfigurations-%7Bid%7D-Attachments[/MapConfigurations/{ID}/Attachments/]
+|Fetch a listing of all existing map configuration attachments, including vector layers, custom markers, and header image
+
+|`{GET}` 
+|https://github.com/bcgov/smk/wiki/SMK-API-%7BGET%7D---MapConfigurations-%7BID%7D-Attachments-%7BATTACHMENT_ID%7D[/MapConfigurations/{ID}/Attachments/{ATTACHMENT_ID}]
+|Fetch a map configuration attachment by ATTACHMENT ID
+
+|`{DELETE}` 
+|https://github.com/bcgov/smk/wiki/SMK-API-%7BDELETE%7D---MapConfigurations-%7BID%7D-Attachments-%7BATTACHMENT_ID%7D[/MapConfigurations/{ID}/Attachments/{ATTACHMENT_ID}]
+|Permenantly delete a map configurations attachment
+
+|===
 = Resources
 
 Complete resource model details https://github.com/bcgov/smk/wiki/SMK-API-Resource-Model[can be found here]
