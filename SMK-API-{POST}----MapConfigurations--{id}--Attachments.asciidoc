@@ -59,6 +59,9 @@ Request Parameters:
 |type
 |The type of file upload for this attachment. This can be determined by the content type, but because some content types overlap, this can be used as a helper to ensure the correct processing occurs (particularly for application/octet-stream). Valid types are kml, kmz, shape, vector
 
+|file
+|A multipart formdata object containing the file information (kml, zip, image, etc.)
+
 |===
 
 Example of http request:
