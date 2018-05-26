@@ -6,3 +6,4 @@ The Admin UI works directly with the SMK Service API, and is currently not used 
 ## Table of Contents:
 1. [Welcome Page](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide---Welcome-Page)
 2. [Published Sites Page](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide:-Published-Sites-Page)
+3. [Configuration Editor](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide:-Configuration-Editor)
