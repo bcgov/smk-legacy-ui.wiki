@@ -35,4 +35,4 @@ Clicking Delete will delete the site and all attachments. If the site has a publ
 
 ## Create a Site
 ![Create a Site](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_welcome_screen_create.jpg)
-To create a new site and map configuration, click the Create button. This will navigate the application to the map configuration editor.
+To create a new site and map configuration, click the Create link. This will navigate the application to the map configuration editor.
