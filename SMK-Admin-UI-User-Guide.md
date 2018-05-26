@@ -3,4 +3,5 @@ The SMK application comes with an optional Admin UI application. This applicatio
 
 The Admin UI works directly with the SMK Service API, and is currently not used for updating or modifying Map Configurations via json alone.
 ***
-[Welcome Page](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide---Welcome-Page)
+## Table of Contents:
+1. [Welcome Page](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide---Welcome-Page)
