@@ -21,7 +21,7 @@ For more information, click the links below
 
 1. [Identity](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide:-Identity-Tab)
 2. [Basemap](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide:-Basemap-Tab)
-3. Layers
+3. [Layers](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide:-Layers-Tab)
 4. Tools
 5. Style 
 
