@@ -216,3 +216,61 @@ You can change an attributes title by updating the text in the series of textbox
 Content coming soon!
 
 ## Popups
+
+You can add any HTML elements you need to customize your layers popup. You can use [Vue](https://vuejs.org/) syntax to develop highly complicated popup templates. To reference the layer, use double moustaches with the variable "layer" ex: {{ layer.title }} To reference the feature, use double moustaches with the variable "feature" ex: {{ feature.title }} or {{ feature.properties['attribute_name'] }}
+
+![Layer Edit Buttons](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_edit_pop.jpg)
+
+There are 3 templates built into SMK:
+
+- `"@feature-properties"`
+Displays all the properties of the feature, using the raw property names.
+
+- `"@feature-attributes"`
+Displays the properties of the feature, using the attributes property from the layer.
+This will display only the attributes marked `visible`, and uses the `title` of the attribute.
+
+- `"@feature-description"`
+Displays the `description` property of the feature as literal HTML.
+
+### Template context
+
+If the template is a Vue template, the props passed to the component will be:
+
+- `layer`
+The layer containing the feature
+
+  - `.id`
+  The identifier of the layer
+
+  - `.title`
+  The title of the layer
+  
+  - `.attributes`
+  [May not be present] The list of attributes configured for this layer.
+
+    - `.id` 
+    The identifier of the attribute
+
+    - `.name`
+    The name of the feature property (ie, the column name)
+
+    - `.title`
+    The title (human readable) defined for the feature property
+
+    - `.visible`
+    If the attribute is to be made visible 
+
+- `feature`
+The feature to be displayed
+
+  - `.id`
+  The identifier of the feature
+  
+  - `.title`
+  The title of the feature
+
+  - `.properties`
+  An object containing the properties of the feature. 
+  The `key` of an item is the property name.
+  The `value` of the item is property's value.
