@@ -5,7 +5,7 @@
 
 The layers tab is where you'll be able to add and modify layers for your site, as well as add and modify layer queries.
 
-![Basemap Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers.jpg)
+![Layers Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers.jpg)
 
 You can add layers from three different source types
 
@@ -14,7 +14,7 @@ You can add layers from three different source types
 * Vector layer file (KML, KMZ, GeoJSON, Shapefile)
 
 ## Working with a DataBC Layer Catalog Layer
-![Basemap Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_dbc.jpg)
+![DataBC Layers](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_dbc.jpg)
 
 When you launch the configuration editor, the DataBC Layer Catalog will automatically be queried and the list box populated with available public layers in the layer catalog. Currently the Admin UI configuration editor can only be used with public layers, but it is possible to add any secure layers to your configuration manually (be aware you will need to ensure siteminder login for IDIR credentials when you host your site, or secure layers will not function, even if added manually)
 
@@ -25,21 +25,23 @@ The Layer Catalog contains a large number of layers (increasing daily!), so to a
 ### How to find and add layers with from the Catalog
 First, it's recommended to use a filter. There are a lot of layers and searching manually will be painful. To use the filter, type the name (or a keyword) for the desired layer in the 
 
-![Basemap Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_dbc_filter.jpg)
+![Filter Layers](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_dbc_filter.jpg)
 
 As you type, a filter will be automatically executed, and your list view will begin to remove any layers/folders that do not contain a matching text string.
 
 Once you've located your layer, click once on the check box beside the layer name. Ensure the check box is highlighted.
 
-![Basemap Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_dbc_select.jpg)
+![Select Layer](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_dbc_select.jpg)
 
 Note that you can select multiple layers at once, or select whole folders if desired (If you do that, be aware it may take a minute to create the config information, so be patient while it loads).
 
 Once you've selected your layers and you're ready to add them to your configuration, click the add arrow to the right of the layer selection list.
 
-![Basemap Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_addlayer.jpg)
+![Adding Layers](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_addlayer.jpg)
 
 Your layer will be added to your application.
+
+![Active Layers](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_activelayers.jpg)
 
 ## Working with a WMS Layer
 
