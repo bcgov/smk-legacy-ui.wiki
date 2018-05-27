@@ -20,7 +20,7 @@ The configuration tabs are:
 For more information, click the links below
 
 1. [Identity](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide:-Identity-Tab)
-2. Basemap
+2. [Basemap](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide:-Basemap-Tab)
 3. Layers
 4. Tools
 5. Style 
