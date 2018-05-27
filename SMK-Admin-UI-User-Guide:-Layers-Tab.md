@@ -123,7 +123,7 @@ Note: If you do not supply a marker image for point data, a buffered polygon wil
 
 Finally, if you are supplying a custom marker for point data, you can specify the marker settings:
 
-![DataBC Layers](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/heatmap_example.jpgsmk_admin_editor_layers_vector_marker.jpg)
+![DataBC Layers](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_vector_marker.jpg)
 
 To upload a custom marker, click the "Custom Point Marker" button to open the file picker dialog, and select your marker icon. These must be in a PNG format.
 
