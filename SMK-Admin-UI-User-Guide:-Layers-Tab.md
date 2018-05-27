@@ -213,7 +213,64 @@ You can change an attributes title by updating the text in the series of textbox
 
 ## Queries
 
-Content coming soon!
+All layers and layer types can support queries, as long as the layer contains attributes. If a layer has no attributes, creating a query is impossible. Each layer can contain as many queries as desired. By default, the Admin UI will activate the site dropdown tool and place queries within the dropdown, however it is possible to configure your map configuration manually to move these queries into their own custom buttons on the toolbar.
+
+When you click on the query button from the Edit Layer panel, the Query Editor popup will be displayed.
+
+![Query Popup](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_query.jpg)
+
+From this popup you can choose to create a new query, edit any existing queries, or delete any existing queries.
+
+Click "edit" or "Create" to begin modifying your query arguments:
+
+![Query Popup](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_query_args.jpg)
+
+### Name and Description
+From this popop, you can edit the queries display name and a description of what your query will do. This description will be displayed to the user in the query menu.
+
+### All / Any Toggle
+The All / Any toggle allows you to specify if the query will join the results of each argument together (any), or if all arguments must be met for a result to be found (all).
+
+### Select an Attribute
+The Attribute combo box will contain a list of all available attributes for the layer. You can select whatever single attribute you wish to query on.
+
+### Optionality
+The optionality combo box contains two values, for "Is" or "Is Not". If you select "Is", the query parameter must contain that value (or a part of it) to return a result. If you select "Is Not", it must not contain the value (or a part of it).
+
+### Operator
+The operator combo box allows you to select the special query operator to use for this argument. Options are:
+* Equals
+* Contains
+* Less Than
+* Greater Than
+* Starts With
+* Ends With
+
+Less Than and Greater Than will only function correctly with numeric attributes.
+
+### Input Type
+The Input Type combo box contains two values:
+* Textbox
+* Dropdown
+
+If you select "Textbox", the query panel will display a textbox for the user to enter any desired value. If you select "Dropdown", the query panel will display a dropdown combobox of predefined values. When you select dropdown in the Input Type combobox, an additional button will display:
+
+![Layer Edit Buttons](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_query_args_dd.jpg)
+
+Click this button to open the dropdown selection editor:
+
+![Layer Edit Buttons](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_query_args_ddp.jpg)
+
+In the dropdown selection editor, you must supply a value in the "Value" text box. This value is used as a key/id, and is not displayed. Because it is an ID value, special characters are not supported.
+
+The "Description Text" textbox allows you to enter a string you want to display to the user. This text can contain special characters.
+
+Click the "Add Choice" button to add additional choices. Click the Trash Can icon next to a choice to remove it. Once you're done adding choices, click "Close" on the bottom right to close the panel.
+
+Note: Currently there is no option to pre-load dropdown choices, but this option is in development and will be implemented in the near future.
+
+### Saving your Query
+Once you're done making changes to your query, click the "Save Query" button. Your changes will be saved to the layer. If you wish to cancel your changes, click the "Close" button on the bottom right of the panel.
 
 ## Popups
 
