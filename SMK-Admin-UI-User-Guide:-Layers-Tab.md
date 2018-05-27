@@ -47,8 +47,17 @@ Your layer will be added to your application.
 ![Active Layers](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_activelayers.jpg)
 
 ## Adding a WMS Layer
+![WMS Layers](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_wms.jpg)
 
-Content coming soon!
+Adding WMS Layers works in the same way as adding DataBC layers, except you must provide a source for the WMS service first. The DataBC WMS catalog is added by default, but this service is extremely large and it's highly recommended that you provide a direct link to a catalog layer instead. For example, to access the BEC layers in the DataBC WMS Catalog, you can provide a URL like this: https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.BEC_BIOGEOCLIMATIC_POLY/ows
+
+Note: The Admin UI automatically includes the service and request type for GetCapabilities. You do not need to include this info.
+
+![WMS URL](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_wms_url.jpg)
+
+Once you have supplied a URL to a WMS service, click the "load" button to the right of the URL textbox, and available layers will be listed in a list box below. This list box behaves exactly the same as the DataBC Catalog box, and includes a filter for larger services.
+
+![WMS URL](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_wms_list.jpg)
 
 ## Adding a Vector Layer
 ![DataBC Layers](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_vector.jpg)
@@ -74,6 +83,8 @@ KML and KMZ translation uses the latest 2.2 version of the [KML specification](h
 ```
 
 The translation will attempt to create styles for your layer that match styling that exists in the KML, including downloading and attaching any marker symbols included. Note that to support SMKs choice of map viewers, layers are expected to only contain a single data type, so KML/KMZ files with mixed spatial content may not load styling correctly.
+
+KML/KMZ placemarks often contain a "Description" attribute. If a description is included, it will be used in the translated GeoJSON for display in identify popups. If you do not include a description, but do have ExtendedData attributes, these will be displayed instead. If you do not wish to use Description popups, exclude them from your KML file.
 
 ### Shapefile
 SMK supports importing shapefiles. A shapefile must be submitted in a Zip file, with the shapefile at the root of the zip (no folders). If you do not include a projection file, it will be assumed that your shapefile is in WGS84, and no projection will occur. If you include a db file, the generated GeoJSON will include all attribute data in the json properties.
@@ -148,8 +159,60 @@ Because custom markers may not draw exactly where the real point is, you can use
 
 ## Editing a Layer Options
 
+Once you've added a new layer, many of the options will be set to defaults, including attribute names and visibility settings. You can change these by editing a layer. To edit a layer, first select it in the active layers list.
+
+![DataBC Layers](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_edit_sel.jpg)
+
+Note: If you have multiple layers selected, the first layer selected in the list will be edited only.
+
+Once you have selected a layer, click the "Edit" button found below the active layers list. This will open the layer edit panel.
+
+![Layer Edit Panel](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_edit_pan.jpg)
+
+The edit panel will be different depending on the type of layer you're editing. While DataBC Catalog layers and WMS layers share the same editable components, vector layers contain all editable attributes used when uploading them initially.
+
+To review the components for vector layers, please visit the section above describing the upload process.
+
+For DataBC and WMS layers, the options will appear as below:
+
+![Layer Edit Options](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_edit_pan_opts.jpg)
+
+### Visible
+the "Visible" checkbox determines if the layer will be shown when your application is started. If it is checked off, the layer will remain hidden until the user turns it on manually.
+
+### Identifiable
+The "Identifiable" checkbox determines if the layer accepts interaction with the identify tool. If this is checked, when you click on a feature the identify tool will attempt to return attribute results. If you don't want to identify the feature (for example, if it doesn't have attributes) leave this unchecked.
+
+### Title
+The "Title" textbox will contain the display name of the layer. This can contain any string, including special characters.
+
+### Attribution
+The "Attribution" textbox allows you to supply additional attribution, which will be displayed on the map overlay.
+
+### Opacity
+The "Opacity" textbox accepts decimal values representing the opacity of the whole layer. Acceptable values are 0.0 to 1.0, where 0.0 is totally transparent, and 1.0 is completely visible. Any number higher than 1.0 will be defaulted to 1.0.
+
+### Filter Expression (DataBC Catalog Layers Only)
+The "Filter Expression" textbox allows you to provide a SQL syntax definition expression. You can identify the available attributes in the attribute panel (described below). For more information, see [Building a query expression](http://desktop.arcgis.com/en/arcmap/10.3/map/working-with-layers/building-a-query-expression.htm)
+
+### Attributes, Queries, and Popup Configuration
+
+All layers contain options for editing any available attributes, creating and editing queries, or altering the popup that displays when an Identify is executed on the layer.
+
+![Layer Edit Buttons](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_edit_pan_btns.jpg)
+
+## Attributes
+
+If you click on the "Attributes" button, you will be presented with the attribute edit popup.
+
+![Layer Edit Buttons](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_layers_edit_attr.jpg)
+
+The attribute edit popup does not let you create new attributes. 
+You can update attribute visibility by checking or un-checking the "Visibility" check boxes on the left-hand side of the panel.
+You can change an attributes title by updating the text in the series of textboxes on the right hand side of the panel. The default attribute name is maintained as the attribute ID and label for filter expressions.
+
+## Queries
+
 Content coming soon!
 
-## Working with Queries
-
-Content coming soon!
+## Popups
