@@ -86,14 +86,68 @@ The Attribution tool has no additional configuration.
 ### Measurement
 When the Measurement tool is enabled, measurement utilities will be added to the map.
 
+![Tools Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_tools_measure.jpg)
+
 The Measurement tool has no additional configuration.
 ### Markup
 When the Markup tool is enabled, custom markup and drawing utilities will be added to the map.
 
 The Markup tool has no additional configuration.
 ### About Panel
+When the About Panel tool is enabled, an additional panel will be activated in the site menu which contains any custom "about" html content supplied.
+
+![Tools Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_tools_about.jpg)
+
+The about content editor is an HTML editor. You can use the editor as you would any rich text editor, or optionally you can use an HTML editor mode and enter HTML content directly. To assist with about panel modification in rich text mode, a number of tools are available:
+
+![Tools Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_tools_about_opt.jpg)
+
+From left to right, top to bottom:
+* HTML View
+* Undo / Redo
+* Bold / Emphasis / Strikethrough
+* Super and Sub script
+* Text and text Background color
+* Text alignment
+* Lists
+* Horizontal rule
+* Code block
+* Remove Formatting (from a selection of text)
+* add/edit Hyperlinks
+* Insert Image (by URL)
+* Insert Image (upload base64)
+* Embed Video (by URL)
+
 ### Base Map Selector
+When the Base Map Selector tool is enabled, a tool will be added to the menu that allows for changing the base map.
+
+![Tools Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_tools_basemap.jpg)
+
+You can choose one or more of the base maps listed in the configuration accordion to configure which additional base maps are available. The list of options is identical to the [base map tab](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide:-Basemap-Tab) options.
+
+![Tools Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_tools_basemap_pnl.jpg)
 ### Layer Selector
+
 ### Identify Panel
+When the Identify tool is enabled, you will be able to click anywhere on the map where a feature is located, and the source information will be queried with the results returned as defined in your layer setup (attribute titles, popup template, etc).
+
+![Tools Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_tools_identify.jpg)
+
+The Identify tool has a number of configurations, which determine how the highlighted feature will look.
+
+* Layer Opacity
+  * The "Layer Opacity" textbox accepts decimal values representing the opacity of the whole layer. Acceptable values are 0.0 to 1.0, where 0.0 is totally transparent, and 1.0 is completely visible. Any number higher than 1.0 will be defaulted to 1.0. 
+* Stroke Opacity
+  * The "Stroke Opacity" textbox works in the same way as the Layer Opacity box does. This box sets the opacity for linestring and polygon outlines. Stroke Opacity is independent of layer opacity. If your layer opacity is set to 1.0, and the stroke opacity is set to 0.5, linestrings and polygon outlines will display at 0.5 opacity.
+* Fill Opacity
+  * The "Fill Opacity" textbox works in the same way as the Stroke Opacity box does. This box sets the opacity for polygon fill colors.
+* Stroke Width
+  * The "Stroke Width" textbox accepts decimal values, and determine how thick a linestring or polygon outline will be drawn. The higher the value, the thicker the line. If the stroke is set to 0, no border or linestring will be drawn at all.
+* Stroke Style
+  * The "Stroke Style" textbox accepts a comma-seperated string of numbers, representing dash lengths. By default, Stroke Style is set to 1, for a solid line. The Stroke Style follows the [SVG standard](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/stroke-dasharray)
+* Stroke and Fill Color Pickers
+  * Stroke Color and Fill Color are colour pickers which allow you to select a color for the stroke and fill of a feature. Colours are stored using hex color codes. If you're using a browser that does not accept the HTML5 Color picker input, you can enter a hex code in the text box that will replace it.
+* Show in Panel Checkbox
+  * If enabled The "Show in Panel" checkbox will open a panel in the menu and display all identified results for all identifiable layers.
 ### Feature Selection Panel
 ### Search Panel
