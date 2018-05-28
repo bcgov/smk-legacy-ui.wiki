@@ -54,16 +54,43 @@ The Zooming tool has the following options:
 * Zoom with Mouse Wheel
   * Enables the ability for the user to zoom in using the mouse wheel.
 ### Directions
+![Tools Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_tools_directions.jpg)
 When the Directions Tool is enabled, a route planner will be added to your site. The Directions tool contains no additional configuration.
 
 For instructions on using the Direction tool, please see the [SMK Client Documentation]()
 ### Coordinates
-When the Coordinates tool is enabled, 
+![Tools Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_tools_scale.jpg)
+When the Coordinates tool is enabled, the current coordinates (in latitude/longitude) where your mouse pointer is located will be displayed on the map, at the bottom right.
+
+The Coordinates tool has no additional configuration.
 ### Scale
+When the Scale tool is enabled, the current map scale will be displayed on the map at the bottom right.
+
+The Scale tool has the following options:
+![Tools Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_tools_scale_opt.jpg)
+* Show a scale bar on map
+  * Displays a scale bar on the map
+* Show the scale factor on map
+  * Displays the current extents scale factor
 ### Mini Map
+When the Mini Map tool is enabled, a key map will be displayed on the bottom right corner of the map.
+
+The Mini Map tool has the following options:
+![Tools Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_tools_minimap.jpg)
+
+You have the option to choose which base map style will be used by the mini map. Select one of the radio buttons to set the base map style.
 ### Attribution
+When the Attribution tool is enabled, any admin defined layer attribution will be added to the attribution bar at the bottom of the map.
+
+The Attribution tool has no additional configuration.
 ### Measurement
+When the Measurement tool is enabled, measurement utilities will be added to the map.
+
+The Measurement tool has no additional configuration.
 ### Markup
+When the Markup tool is enabled, custom markup and drawing utilities will be added to the map.
+
+The Markup tool has no additional configuration.
 ### About Panel
 ### Base Map Selector
 ### Layer Selector
