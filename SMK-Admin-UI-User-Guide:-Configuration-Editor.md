@@ -23,7 +23,7 @@ For more information, click the links below
 2. [Basemap](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide:-Basemap-Tab)
 3. [Layers](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide:-Layers-Tab)
 4. [Tools](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide:-Tools-Tab)
-5. Style 
+5. [Style](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide:-Styles-and-Themes-Tab)
 
 ## The button bar
 At the bottom of the editor, there is a button bar that contains basic controls:
