@@ -11,3 +11,4 @@ The Admin UI works directly with the SMK Service API, and is currently not used 
 5. [Config Editor - Basemap Tab](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide:-Basemap-Tab)
 6. [Config Editor - Layers Tab](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide:-Layers-Tab)
 7. [Config Editor - Tools Tab](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide%3A-Tools-Tab)
+8. [Config Editor - Styles & Themes Tab](https://github.com/bcgov/smk/wiki/SMK-Admin-UI-User-Guide:-Styles-and-Themes-Tab)
