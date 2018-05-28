@@ -127,13 +127,36 @@ You can choose one or more of the base maps listed in the configuration accordio
 
 ![Tools Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_tools_basemap_pnl.jpg)
 ### Layer Selector
+When the Layer Selector tool is enabled, a panel will be added to the site from the toolbar menu that allows the user to view the list of available layers, and set layer visibility. Additionally, a layer legend is available from this panel.
 
+The Layer Selection Tool has no additional configuration.
 ### Identify Panel
 When the Identify tool is enabled, you will be able to click anywhere on the map where a feature is located, and the source information will be queried with the results returned as defined in your layer setup (attribute titles, popup template, etc).
 
 ![Tools Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_tools_identify.jpg)
 
 The Identify tool has a number of configurations, which determine how the highlighted feature will look.
+
+* Layer Opacity
+  * The "Layer Opacity" textbox accepts decimal values representing the opacity of the identify highlight. Acceptable values are 0.0 to 1.0, where 0.0 is totally transparent, and 1.0 is completely visible. Any number higher than 1.0 will be defaulted to 1.0. 
+* Stroke Opacity
+  * The "Stroke Opacity" textbox works in the same way as the Layer Opacity box does. This box sets the opacity for the highlighted linestring and polygon outlines. Stroke Opacity is independent of layer opacity. If your layer opacity is set to 1.0, and the stroke opacity is set to 0.5, linestrings and polygon outlines will display at 0.5 opacity.
+* Fill Opacity
+  * The "Fill Opacity" textbox works in the same way as the Stroke Opacity box does. This box sets the opacity for highlighted polygon fill colors.
+* Stroke Width
+  * The "Stroke Width" textbox accepts decimal values, and determine how thick a linestring or polygon outline will be drawn. The higher the value, the thicker the line. If the stroke is set to 0, no border or linestring will be drawn at all.
+* Stroke Style
+  * The "Stroke Style" textbox accepts a comma-seperated string of numbers, representing dash lengths. By default, Stroke Style is set to 1, for a solid line. The Stroke Style follows the [SVG standard](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/stroke-dasharray)
+* Stroke and Fill Color Pickers
+  * Stroke Color and Fill Color are colour pickers which allow you to select a color for the stroke and fill of the highlight. Colours are stored using hex color codes. If you're using a browser that does not accept the HTML5 Color picker input, you can enter a hex code in the text box that will replace it.
+* Show in Panel Checkbox
+  * If enabled The "Show in Panel" checkbox will open a panel in the menu and display all identified results for all identifiable layers.
+### Feature Selection Panel
+When the Feature Selection tool is enabled, you will be able to add any identified features to a selection cache, including their attributes and geometry. This tool requires the identify tool to be active.
+
+![Tools Tab](https://github.com/dhlevi/smk/blob/master/smk-parent/smk-ui/docs/smk_admin_editor_tools_select.jpg)
+
+The Feature Selection tool has a number of configurations, which determine how the selected feature will look.
 
 * Layer Opacity
   * The "Layer Opacity" textbox accepts decimal values representing the opacity of the whole layer. Acceptable values are 0.0 to 1.0, where 0.0 is totally transparent, and 1.0 is completely visible. Any number higher than 1.0 will be defaulted to 1.0. 
@@ -147,7 +170,7 @@ The Identify tool has a number of configurations, which determine how the highli
   * The "Stroke Style" textbox accepts a comma-seperated string of numbers, representing dash lengths. By default, Stroke Style is set to 1, for a solid line. The Stroke Style follows the [SVG standard](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/stroke-dasharray)
 * Stroke and Fill Color Pickers
   * Stroke Color and Fill Color are colour pickers which allow you to select a color for the stroke and fill of a feature. Colours are stored using hex color codes. If you're using a browser that does not accept the HTML5 Color picker input, you can enter a hex code in the text box that will replace it.
-* Show in Panel Checkbox
-  * If enabled The "Show in Panel" checkbox will open a panel in the menu and display all identified results for all identifiable layers.
-### Feature Selection Panel
 ### Search Panel
+When the Search Panel tool is enabled, a text box will be added to the site toolbar that will allow you to use the DataBC geolocation search services to locate cities, towns, and points of interest.
+
+The Search Panel tool has no additional configuration.
