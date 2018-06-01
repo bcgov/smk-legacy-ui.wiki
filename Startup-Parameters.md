@@ -23,10 +23,10 @@ where `[PREFIX]` is as above, and valid patterns for `[OPTION]=[VALUE]` are defi
 - `layer=esri-dynamic,[URL],[MPCM-ID]{,[TITLE]}` (currently not functional)
 - `layer=wms,[URL],[LAYER-NAME]{,[STYLE-NAME]{,[TITLE]}}`
 - `layer=vector,[URL]{,[TITLE]}`
-- `show-tool=all|[TOOL-TYPE]...`
-- `hide-tool=all|[TOOL-TYPE]...`
-- `show-layer=all|[LAYER-ID]...`
-- `hide-layer=all|[LAYER-ID]...`
+- `show-tool=all|[TOOL-TYPE]{,[TOOL-TYPE]...}`
+- `hide-tool=all|[TOOL-TYPE]{,[TOOL-TYPE]...}`
+- `show-layer=all|[LAYER-ID]{,[LAYER-ID]...}`
+- `hide-layer=all|[LAYER-ID]{,[LAYER-ID]...}`
 - `ll=[X],[Y]`
 - `z=[ZOOM]`
 
