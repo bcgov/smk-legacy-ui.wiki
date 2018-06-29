@@ -105,8 +105,12 @@ Each configuration source definition is one of the following:
 
 The "*`[OPTION]`*=*`[VALUE]`*" configuration source defintion can be one of the following:
 
-- "config=*`[CONFIG]`*"
+- "config=*`[JSON]`* **|** *`[URL]`*"
+
+    Load configuration from a url or from literal JSON.
+
 - "viewer=leafet **|** esri3d"
+
 - "extent=*`[MIN-X]`*,*`[MIN-Y]`*,*`[MAX-X]`*,*`[MAX-Y]`*"
 - "center=*`[X]`*,*`[Y]`*,*`[ZOOM]`*"
 - "ll=*`[X]`*,*`[Y]`*"
@@ -126,7 +130,7 @@ Notation:
 - **|** separates alternatives.
 - **{ }** encloses parts that are optional.
 - **{{ }}** encloses parts that occur one or more times (comma separated).
-- *`[CONFIG]`* is either a URL pointing to JSON configuration file, or literal JSON.
+- *`[JSON]`* is either a URL pointing to JSON configuration file, or literal JSON.
 - *`[MIN-X]`*, *`[MAX-X]`*, *`[X]`* is a longitude value.
 - *`[MIN-Y]`*, *`[MAX-Y]`*, *`[Y]`* is a latitude value.
 - *`[ZOOM]`* is a zoom level from 1 and 30.
