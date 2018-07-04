@@ -1,6 +1,9 @@
 # SMK API
 
-SMK is a
+The API for SMK allows a variety of ways to specify the configuration.
+The configuration controls the initial state of the map.
+Once the map is started, there is no (at present) way for an application developer to interact with the map.
+
 ## `<script>` element
 
 SMK is designed to require minimal effort to include in your website.
@@ -72,129 +75,160 @@ It contains a list of directives that specify sources of configuration, in the o
 The sources are loaded left to right, with later sources overlaying earlier sources to produce the final map configuration.
 The sources in the list are seperated by "`|`".
 This implies that "`|`" cannot appear in any of the source definitions; also there is no escaping mechanism.
-The sources are detailed in the section [Configuration sources]().
+The sources are detailed in the section [Configuration sources](#configuration-sources).
 
 The default value for this attribute ("`?smk-`") will cause SMK to look at the URL of the host page for any parameters that start with `smk-`.
 If this behaviour is undesirable, then this attribute should be changed.
 
-### Configuration sources
+## Configuration sources
 
 A configuration source definition is one of the following:
 
-- [URL]()
-- [JSON literal]()
-- [Parameter prefix]()
-- [Shortcut]()
+- [URL](#url)
+- [JSON literal](#json-literal)
+- [Parameter prefix](#parameter-prefix)
+- [Shortcut](#shortcut)
 
-#### URL
+### URL
 
 A valid URL that is assumed to point a file containing JSON map configuration.
 
-#### JSON literal
+### JSON literal
 
 Map configuration as literal JSON. No newlines should be in the JSON, unless they are escaped inside quoted strings.
 
-#### Parameter prefix
+### Parameter prefix
 
 A sequence like "?*`[PREFIX]`*".
 
 Include this source to cause SMK to parse the parameters of the URL of the host page.
 The URL parameters are parsed in the standard way: first split on occurances of "`&`", and then each parameter is split into a key and value by the first occurance of "`=`".
 
-For any parameter key that start with *`[PREFIX]`*, the prefix is removed from the key;then the key,value pair is interpreted like "*`[OPTION]`*=*`[VALUE]`*" (as above).
+For any parameter key that start with *`[PREFIX]`*, the prefix is removed from the key; then the (key, value) pairs are interpreted as [Configuration shortcuts](#configuration-shortcuts).
 
 The *`[PREFIX]`* can be an zero-length string, which means that all parameters of the URL are parsed. The default value for `smk-config` is "`?smk-`", meaning that only URL parameters that start with `smk-` are parsed.
 
-#### Shortcut
+### Shortcut
 
-A sequence like "*`[OPTION]`*=*`[VALUE]`*".
+See [Configuration shortcuts](#configuration-shortcuts).
+
+## Configuration Shortcuts
+
+Syntax is "*`[OPTION]`*=*`[VALUE]`*".
+
 These are shortcuts that generate configuration objects.
 Valid values for *`[VALUE]`* depend on the *`[OPTION]`*.
 Valid values for *`[OPTION]`* are:
 
-- [config]()
-- [viewer]()
-- [extent]()
-- [center]()
-- [ll]()
-- [z]()
-- [query]()
-- [layer]()
-- [active-tool]()
-- [show-tool]()
-- [hide-tool]()
-- [show-layer]()
-- [hide-layer]()
+- [config](#config-shortcut)
+- [viewer](#viewer-shortcut)
+- [extent](#extent-shortcut)
+- [center](#center-shortcut)
+- [ll](#ll-shortcut)
+- [z](#z-shortcut)
+- [query](#query-shortcut)
+- [layer](#layer-shortcut)
+- [active-tool](#active-tool-shortcut)
+- [show-tool](#show-tool-shortcut)
+- [hide-tool](#hide-tool-shortcut)
+- [show-layer](#show-layer-shortcut)
+- [hide-layer](#hide-layer-shortcut)
 
-##### "config" shortcut
+### "config" shortcut
 
-[Syntax]() is "config=*`[JSON]`* **|** *`[URL]`*".
+[Syntax](#syntax-notation) is "config=*`[JSON]`* **|** *`[URL]`*".
 
 Load configuration from a URL or from literal JSON.
 
-##### "viewer" shortcut
+### "viewer" shortcut
 
-[Syntax]() is "viewer=leafet **|** esri3d".
+[Syntax](#syntax-notation) is "viewer=leafet **|** esri3d".
 
 Load configuration to set the viewer type.
 
-##### "extent" shortcut
+### "extent" shortcut
 
-[Syntax]() is "extent=*`[MIN-LONG]`*,*`[MIN-LAT]`*,*`[MAX-LONG]`*,*`[MAX-LAT]`*".
+[Syntax](#syntax-notation) is "extent=*`[MIN-LONG]`*,*`[MIN-LAT]`*,*`[MAX-LONG]`*,*`[MAX-LAT]`*".
 
 Load configuration that sets the extent of the map that must be visible (which implies the center location, and zoom level).
 
-##### "center" shortcut
+### "center" shortcut
 
-[Syntax]() is "center=*`[LONG]`*,*`[LAT]`*,*`[ZOOM]`*".
+[Syntax](#syntax-notation) is "center=*`[LONG]`*,*`[LAT]`*,*`[ZOOM]`*".
 
 Load configuration that sets the center location of the map, and the zoom level.
 
-##### "ll" shortcut
+### "ll" shortcut
 
-[Syntax]() is "ll=*`[LONG]`*,*`[LAT]`*".
+[Syntax](#syntax-notation) is "ll=*`[LONG]`*,*`[LAT]`*".
 
 Load configuration that sets the center location of the map.
 
-##### "z" shortcut
+### "z" shortcut
 
-[Syntax]() is "z=*`[ZOOM]`*".
+[Syntax](#syntax-notation) is "z=*`[ZOOM]`*".
 
 Load configuration that sets the zoom level.
 
-#### "query" shortcut
+### "query" shortcut
 
-[Syntax]() is "query=*`[LAYER-ID]`*,*`[CONJUNCTION]`*,**{{** *`[CLAUSE]`* **}}**".
+[Syntax](#syntax-notation) is "query=*`[LAYER-ID]`*,*`[CONJUNCTION]`*,**{{** *`[CLAUSE]`* **}}**".
 
-#### "layer" shortcut
+Load configuration that will run an ad-hoc query on startup.
+This sets the active tool on startup, so will conflict with ["active-tool" shortcut](#active-tool-shortcut).
 
-[Syntax]() is one of:
+### "layer" shortcut
+
+[Syntax](#syntax-notation) is one of:
 
 - "layer=esri-dynamic,*`[URL]`*,*`[MPCM-ID]`* **{** ,*`[TITLE]`* **}**" (currently not functional)
 - "layer=wms,*`[URL]`*,*`[LAYER-NAME]`* **{** ,*`[STYLE-NAME]`* **{** ,*`[TITLE]`* **}** **}**"
 - "layer=vector,*`[URL]`* **{** ,*`[TITLE]`* **}**"
 
-#### "active-tool" shortcut
+Load configuration that adds a layer definition.
+There are 3 types of layers that can be loaded:
 
-[Syntax]() is "active-tool=*`[TOOL-TYPE]`* **{** ,*`[TOOL-INSTANCE]`* **}**".
+- "esri-dynamic" needs the URL of the service, the mpcm id, and optionally a title. (currently not functional)
+- "wms" needs the URL of the the service, the layer name, optionally the style name, and optionally a title.
+- "vector" needs the URL that resolves to a GeoJSON file, and optionally a title.
 
-#### "show-tool" shortcut
+### "active-tool" shortcut
 
-[Syntax]() is "show-tool=all **|** **{{** *`[TOOL-TYPE]`* **}}**".
+[Syntax](#syntax-notation) is "active-tool=*`[TOOL-TYPE]`* **{** ,*`[TOOL-INSTANCE]`* **}**".
 
-#### "hide-tool" shortcut
+Load configuration that sets the tool that is to be active on startup.
 
-[Syntax]() is "hide-tool=all **|** **{{** *`[TOOL-TYPE]`* **}}**".
+### "show-tool" shortcut
 
-#### "show-layer" shortcut
+[Syntax](#syntax-notation) is "show-tool=all **|** **{{** *`[TOOL-TYPE]`* **}}**".
 
-[Syntax]() is "show-layer=all **|** **{{** *`[LAYER-ID]`* **}}**".
+Load configuration that enables specific tools.
+If the value is "all", then all tools are enabled.
 
-#### "hide-layer" shortcut
+### "hide-tool" shortcut
 
-[Syntax]() is "hide-layer=all **|** **{{** *`[LAYER-ID]`* **}}**".
+[Syntax](#syntax-notation) is "hide-tool=all **|** **{{** *`[TOOL-TYPE]`* **}}**".
 
-#### Syntax notation
+Load configuration that disables specific tools.
+If the value is "all", then all tools are disabled.
+
+### "show-layer" shortcut
+
+[Syntax](#syntax-notation) is "show-layer=all **|** **{{** *`[LAYER-ID]`* **}}**".
+
+Load configuration that makes specific layers visible on startup.
+If the value is "all", then all *currently configured* layers are made visible.
+Any layers that loaded into the configuration after this shortcut will not affected.
+
+### "hide-layer" shortcut
+
+[Syntax](#syntax-notation) is "hide-layer=all **|** **{{** *`[LAYER-ID]`* **}}**".
+
+Load configuration that makes specific layers hidden on startup.
+If the value is "all", then all *currently configured* layers are made hidden.
+Any layers that loaded into the configuration after this shortcut will not affected.
+
+### Syntax notation
 
 - **|** separates alternatives.
 - **{ }** encloses parts that are optional.
@@ -214,46 +248,3 @@ Load configuration that sets the zoom level.
 - *`[TOOL-TYPE]`* is a SMK tool type name.
 - *`[TOOL-INSTANCE]`* is the instance of the SMK tool.
 
-###### Notes
-Specify an non-blank value for `smk-config` attribute, like `smk-config="configuration.json"` to prevent the URL arguments from being examined.
-
-Add `"?smk-"` to `smk-config` attribute at position the configuration it should be merged.
-Usually this will be after the configuration file url, so `smk-config` attribute might look like: `smk-config="configuration.json|?smk-"`
-
-The configuration settings are merged together strictly from left to right in `smk-config`, and recursively in the URL arguments.
-
-`[X]` is longitude, `[Y]` is latitude. No other coordinate systems are supported.
-
-The `show-tool=all` has maybe surprising behaviour. It **enables** all tools that have already defined by previous configurations. It does not add all tools to the configuration. It is exactly the opposite of `hide-tools=all`, which disables all tools currently configured.
-
-### Attributes
-
-### Options
-
-## Configuration model
-## Metadata
-## Viewer
-## Tools
-### About
-### BaseMaps
-### Coordinate
-### Directions
-### Dropdown
-### Identify
-### Layers
-### Location
-### Markup
-### Measure
-### Menu
-### Minimap
-### Pan
-### Query
-### Scale
-### Search
-### Select
-### Version
-### Zoom
-## Layers
-### WMS
-### Esri Dynamic
-### Vector
