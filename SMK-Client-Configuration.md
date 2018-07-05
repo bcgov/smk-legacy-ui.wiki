@@ -6,17 +6,19 @@ The configuration is presented as a [JSON](https://www.json.org/) structure, bec
 This is the toplevel structure of the JSON object.
 Click on a key to get more information.
 
-`{`  
-&nbsp;&nbsp;&nbsp;[`"smkId"`](#metadata-configuration)`: "test-app",`  
-&nbsp;&nbsp;&nbsp;[`"smkRevision"`](#metadata-configuration)`: 1,`  
-&nbsp;&nbsp;&nbsp;[`"createdBy"`](#metadata-configuration)`: "bwj",`  
-&nbsp;&nbsp;&nbsp;[`"published"`](#metadata-configuration)`: false,`  
-&nbsp;&nbsp;&nbsp;[`"name"`](#metadata-configuration)`: "SMK Demo App",`  
-&nbsp;&nbsp;&nbsp;[`"project"`](#metadata-configuration)`: "Demo",`  
-&nbsp;&nbsp;&nbsp;[`"viewer"`](#viewer-configuration)`: { ... },`  
-&nbsp;&nbsp;&nbsp;[`"tools"`](#tools-configuration)`: [ ... ],`  
-&nbsp;&nbsp;&nbsp;[`"layers"`](#layers-configuration)`: [ ... ],`  
-`}`
+<pre>
+{  
+    <a href="#metadata-configuration">"smkId"</a>: "test-app",  
+    <a href="#metadata-configuration">"smkRevision"</a>: 1,  
+    <a href="#metadata-configuration">"createdBy"</a>: "bwj",  
+    <a href="#metadata-configuration">"published"</a>: false,  
+    <a href="#metadata-configuration">"name"</a>: "SMK Demo App",  
+    <a href="#metadata-configuration">"project"</a>: "Demo",  
+    <a href="#viewer-configuration">"viewer"</a>: { ... },  
+    <a href="#tools-configuration">"tools"</a>: [ ... ],  
+    <a href="#layers-configuration">"layers"</a>: [ ... ] 
+}
+</pre>
 
 ## Metadata Configuration
 
@@ -66,9 +68,9 @@ The viewer section of configuration controls general aspects of the map viewer i
 &nbsp;&nbsp;&nbsp;[`"type"`](#type-viewer)`: "leaflet",`  
 &nbsp;&nbsp;&nbsp;[`"baseMap"`](#basemap-viewer)`: "Topographic",`  
 &nbsp;&nbsp;&nbsp;[`"location"`](#location-viewer)`: {`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`"extent"`](#location-extent-viewer)`: [ -139.1782, 47.6039, -110.3533, 60.5939 ],`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`"center"`](#location-center-viewer)`: [ -124.76575, 54.0989 ],`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`"zoom"`](#location-zoom-viewer)`: 5,`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`"extent"`](#locationextent-viewer)`: [ -139.1782, 47.6039, -110.3533, 60.5939 ],`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`"center"`](#locationcenter-viewer)`: [ -124.76575, 54.0989 ],`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`"zoom"`](#locationzoom-viewer)`: 5,`  
 &nbsp;&nbsp;&nbsp;`}`  
 `} }`
 
