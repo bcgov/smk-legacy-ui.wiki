@@ -8,9 +8,9 @@ Click on a key to get more information.
 
 <pre>
 {  
-    <a href="#metadata-configuration">"smkId"</a>: "test-app",  
+    <a href="#metadata-configuration">"smkId"</a>: "smk-demo-app",  
     <a href="#metadata-configuration">"smkRevision"</a>: 1,  
-    <a href="#metadata-configuration">"createdBy"</a>: "bwj",  
+    <a href="#metadata-configuration">"createdBy"</a>: "smk",  
     <a href="#metadata-configuration">"published"</a>: false,  
     <a href="#metadata-configuration">"name"</a>: "SMK Demo App",  
     <a href="#metadata-configuration">"project"</a>: "Demo",  
@@ -25,14 +25,16 @@ Click on a key to get more information.
 The configuration metadata is the name of the project, who created it, and where it is in it's lifetime.
 The values are controlled by the Admin UI, and there is no reason for the application to change them (except possibly `"name"`).
 
-`{`  
-&nbsp;&nbsp;&nbsp;[`"smkId"`](#smkid-metadata)`: "test-app",`  
-&nbsp;&nbsp;&nbsp;[`"smkRevision"`](#smkrevision-metadata)`: 1,`  
-&nbsp;&nbsp;&nbsp;[`"createdBy"`](#createdby-metadata)`: "bwj",`  
-&nbsp;&nbsp;&nbsp;[`"published"`](#published-metadata)`: false,`  
-&nbsp;&nbsp;&nbsp;[`"name"`](#name-metadata)`: "SMK Demo App",`  
-&nbsp;&nbsp;&nbsp;[`"project"`](#project-metadata)`: "Demo"`  
-`}`
+<pre>
+{  
+    <a href="#smkid-metadata">"smkId"</a>: "smk-demo-app",  
+    <a href="#smkrevision-metadata">"smkRevision"</a>: 1,  
+    <a href="#createdby-metadata">"createdBy"</a>: "smk",  
+    <a href="#published-metadata">"published"</a>: false,  
+    <a href="#name-metadata">"name"</a>: "SMK Demo App",  
+    <a href="#project-metadata">"project"</a>: "Demo",  
+}
+</pre>
 
 ### `smkId` (Metadata)
 `"smkId"`: *String*  *(REQUIRED)*  
@@ -64,15 +66,17 @@ If `true`, this project is a published version; otherwise this is an editable, i
 `"viewer"`: *Object*  *(OPTIONAL)*   
 The viewer section of configuration controls general aspects of the map viewer itself.
 
-`{ "viewer": {`  
-&nbsp;&nbsp;&nbsp;[`"type"`](#type-viewer)`: "leaflet",`  
-&nbsp;&nbsp;&nbsp;[`"baseMap"`](#basemap-viewer)`: "Topographic",`  
-&nbsp;&nbsp;&nbsp;[`"location"`](#location-viewer)`: {`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`"extent"`](#locationextent-viewer)`: [ -139.1782, 47.6039, -110.3533, 60.5939 ],`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`"center"`](#locationcenter-viewer)`: [ -124.76575, 54.0989 ],`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`"zoom"`](#locationzoom-viewer)`: 5,`  
-&nbsp;&nbsp;&nbsp;`}`  
-`} }`
+<pre>
+{ "viewer": {  
+    <a href="#type-viewer">"type"</a>: "leaflet",  
+    <a href="#basemap-viewer">"baseMap"</a>: "Topographic",  
+    <a href="#location-viewer">"location"</a>: {  
+        <a href="#locationextent-viewer">"extent"</a>: [ -139.1782, 47.6039, -110.3533, 60.5939 ],  
+        <a href="#locationcenter-viewer">"center"</a>: [ -124.76575, 54.0989 ],  
+        <a href="#locationzoom-viewer">"zoom"</a>: 5,  
+    }  
+} }
+</pre>
 
 ### `type` (Viewer)
 `"type"`: *String*  *(OPTIONAL)*  
