@@ -168,7 +168,7 @@ These are all the tool types available, click on one to see all the properties (
 ] }
 </pre>
 
-### `type` (any tool)
+### `type` (Any Tool)
 `"type"`: *String* *(REQUIRED)*  
 The type of tool to configure.
 One of these options:
@@ -193,7 +193,7 @@ One of these options:
 or 
 [`"zoom"`](#zoom-tool).
 
-### `title` (any tool)
+### `title` (Any Tool)
 `"title"`: *String* *(OPTIONAL)*  
 The title of this tool.
 How this property is used depends on the tool type.
@@ -201,25 +201,25 @@ Tools that display a button on a toolbar use this property for the button toolti
 Tools that show a panel use this property for the panel title.
 All tools have a default title, but setting this property will override it.
 
-### `enabled` (any tool)
+### `enabled` (Any Tool)
 `"enabled"`: *Boolean* *(OPTIONAL)*  
 If `true` then the tool will be available when the map starts.
 If `false`, then the tool will not be available.
 Most tools are not enabled by default.
 
-### `icon` (any tool)
+### `icon` (Any Tool)
 `"icon"`: *String* *(OPTIONAL)*  
 If the tool adds a button to a toolbar, this property gives the name of the icon to display on the button.
 The icon set used is the [Material Design Icons](https://material.io/tools/icons/?icon=query_builder&style=baseline).
 Each tool has a default value.
 
-### `order` (any tool)
+### `order` (Any Tool)
 `"order"`: *Integer* *(OPTIONAL)*  
 If the tool adds a button to a toolbar, this property controls the order in which the tools are added to the toolbar.
 The default value is `1`, but some tools have other values as their default.
 The tools are added left-to-right in ascending order.
 
-### `position` (any tool)
+### `position` (Any Tool)
 `"position"`: *String* *(OPTIONAL)*  
 If the tool adds a button to a toolbar, this property controls which toolbar gets the tool.
 The default is `"toolbar"`, but some tools have other default values.
@@ -244,7 +244,7 @@ It can be used to show any content that the application needs.
 } ] }
 </pre>
 
-### `content` (`about` tool)
+### `content` (About Tool)
 `"content"`: *String* *(OPTIONAL)*  
 The content to show in the panel.
 This is assumed to be formatted in HTML.
@@ -268,7 +268,7 @@ If there is a need to restrict the set of base maps the user can choose from, th
 } ] }
 </pre>
 
-### `choices` (`baseMaps` tool)
+### `choices` (BaseMaps Tool)
 `"choices"`: *Array[String]* *(OPTIONAL)*  
 The list of base maps to let the user choose from.
 The names are taken from [this list](#basemap-viewer).
@@ -338,13 +338,13 @@ The results of this search will be display in the panel, if [showPanel](#showPan
 } ] }
 </pre>
 
-### `showPanel` (`identify` tool)
+### `showPanel` (Identify Tool)
 `"showPanel"`: *Boolean* *(OPTIONAL)*  
 If `true`, then the identify results will be shown in the panel.
 If `false`, then the panel won't be shown.
 Either way the results are still marked on the map, and clicked on to get a popup with details.
 
-### `tolerance` (`identify` tool)
+### `tolerance` (Identify Tool)
 `"tolerance"`: *Number* *(OPTIONAL)*  
 The distance in pixels from the click point that feature must intersect to be found by this tool.
 
@@ -482,11 +482,11 @@ This display shows the current scale, and a ruler showing the real ground distan
 } ] }
 </pre>
 
-### `showFactor` (`scale` tool)
+### `showFactor` (Scale Tool)
 `"showFactor"`: *Boolean* *(OPTIONAL)*  
 If `true`, then the scale display shows the scale factor.
 
-### `showBar` (`scale` tool)
+### `showBar` (Scale Tool)
 `"showBar"`: *Boolean* *(OPTIONAL)*  
 If `true`, then the scale display shows the distance ruler.
 
@@ -556,19 +556,19 @@ If this tool is enabled, then the user is able to change the zoom level of the m
 } ] }
 </pre>
 
-### `mouseWheel` (`zoom` tool)
+### `mouseWheel` (Zoom Tool)
 `"mouseWheel"`: *Boolean* *(OPTIONAL)*  
 If `true`, then the map can be zoomed with the mouse wheel.
 
-### `doubleClick` (`zoom` tool)
+### `doubleClick` (Zoom Tool)
 `"doubleClick"`: *Boolean* *(OPTIONAL)*  
 If `true`, then the map will zoom-in on a double-click.
 
-### `box` (`zoom` tool)
+### `box` (Zoom Tool)
 `"box"`: *Boolean* *(OPTIONAL)*  
 If `true`, then the user can hold the **shift** key and drag a box on the map to zoom in.
 
-### `control` (`zoom` tool)
+### `control` (Zoom Tool)
 `"control"`: *Boolean* *(OPTIONAL)*  
 If `true`, then there are zoom-in, zoom-out buttons on the map.
 
