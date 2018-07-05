@@ -121,6 +121,11 @@ The zoom level of the map at startup.
 This is a value from 0 (whole world) to 30.
 The default value is 5, which shows the whole province of BC.
 
+
+
+
+
+
 ## Tools
 `"tools"`: *Array[Object]*  *(OPTIONAL)*   
 The tools section of configuration controls which tools are available for the user.
@@ -576,5 +581,79 @@ If `true`, then the user can hold the **shift** key and drag a box on the map to
 `"control"`: *Boolean* *(OPTIONAL)*  
 If `true`, then there are zoom-in, zoom-out buttons on the map.
 
+
+
+
+
+
+
 ## Layers
 
+`"layers"`: *Array[Object]*  *(OPTIONAL)*   
+The layers section of the configuration determines the layers that displayed above the base map.
+The `layers` array contains an object for each layer that can be shown on the map.
+The first layer object in the array is the top-most layer shown on the map, and the first layer in the [`"layers"`](#layers-tool) panel.
+
+All tool objects have these configuration properties:
+
+<pre>
+{ "layers": [ {
+    <a href="#id-any-layer"           >"id"</a>:            "layer1",
+    <a href="#type-any-layer"         >"type"</a>:          "esri-dynamic",
+    <a href="#title-any-layer"        >"title"</a>:         "Layer 1",
+    <a href="#opacity-any-layer"      >"opacity"</a>:       0.65,
+    <a href="#isVisible-any-layer"    >"isVisible"</a>:     true,
+    <a href="#isQueryable-any-layer"  >"isQueryable"</a>:   true,
+    <a href="#minScale-any-layer"     >"minScale"</a>:      500000,
+    <a href="#maxScale-any-layer"     >"maxScale"</a>:      0,
+    <a href="#attribution-any-layer"  >"attribution"</a>:   "Copyright 2018",
+    <a href="#metadataUrl-any-layer"  >"metadataUrl"</a>:   "http://catalogue/dataset/aca81811-4b08-4382-9af7-204e0b9d2448",
+    <a href="#popupTemplate-any-layer">"popupTemplate"</a>: "&lt;div class=\"smk-header\">&lt;h3>**{{ layer.title }}&lt;/h3>&lt;/div>",
+    <a href="#attributes-any-layer"   >"attributes"</a>:    [ ... ],
+    <a href="#queries-any-layer"      >"queries"</a>:       [ ... ]
+} ] }
+</pre>
+
+There are the types of layers that can configured:
+- [`"esri-dynamic"`](#esri-dynamic-layer)
+- [`"wms"`](#wms-layer)
+- [`"vector"`](#vector-layer)
+
+### `id` (Any Layer)
+`"id"`: *String* *(REQUIRED)*  
+
+### `type` (Any Layer)
+`"type"`: *String* *(REQUIRED)*  
+
+### `title` (Any Layer)
+`"title"`: *String* *(REQUIRED)*  
+
+### `opacity` (Any Layer)
+`"opacity"`: *Number* *(OPTIONAL)*  
+
+### `isVisible` (Any Layer)
+`"isVisible"`: *Boolean* *(OPTIONAL)*  
+
+### `isQueryable` (Any Layer)
+`"isQueryable"`: *Boolean* *(OPTIONAL)*  
+
+### `minScale` (Any Layer)
+`"minScale"`: *Number* *(OPTIONAL)*  
+
+### `maxScale` (Any Layer)
+`"maxScale"`: *Number* *(OPTIONAL)*  
+
+### `attribution` (Any Layer)
+`"attribution"`: *String* *(OPTIONAL)*  
+
+### `metadataUrl` (Any Layer)
+`"metadataUrl"`: *String* *(OPTIONAL)*  
+
+### `popupTemplate` (Any Layer)
+`"popupTemplate"`: *String* *(OPTIONAL)*  
+
+### `attributes` (Any Layer)
+`"attributes"`: *Array[Object]* *(OPTIONAL)*  
+
+### `queries` (Any Layer)
+`"queries"`: *Array[Object]* *(OPTIONAL)*  
