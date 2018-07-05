@@ -132,7 +132,7 @@ All tool objects have these configuration properties:
     <a href="#type-any-tool"    >"type"</a>:     "about",
     <a href="#title-any-tool"   >"title"</a>:    "About SMK",
     <a href="#enabled-any-tool" >"enabled"</a>:  true,
-    <a href="#icon-any-tool"    >"icon"</a>:     "help",
+    <a href="#icon-any-tool"    >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=help" target="material">"help"</a>,
     <a href="#order-any-tool"   >"order"</a>:    1,
     <a href="#position-any-tool">"position"</a>: "toolbar"
 } ] }
@@ -237,7 +237,7 @@ It can be used to show any content that the application needs.
     <a href="#type-any-tool"     >"type"</a>:     "about",
     <a href="#title-any-tool"    >"title"</a>:    "About SMK",
     <a href="#enabled-any-tool"  >"enabled"</a>:  false,
-    <a href="#icon-any-tool"     >"icon"</a>:     "help",
+    <a href="#icon-any-tool"     >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=help" target="material">"help"</a>,
     <a href="#order-any-tool"    >"order"</a>:    1,
     <a href="#position-any-tool" >"position"</a>: "toolbar",
     <a href="#content-about-tool">"content"</a>:  null
@@ -261,7 +261,7 @@ If there is a need to restrict the set of base maps the user can choose from, th
     <a href="#type-any-tool"        >"type"</a>:     "baseMaps",
     <a href="#title-any-tool"       >"title"</a>:    "Base Maps",
     <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     "map",
+    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=map" target="material">"map"</a>,
     <a href="#order-any-tool"       >"order"</a>:    3,
     <a href="#position-any-tool"    >"position"</a>: "menu",
     <a href="#choices-baseMaps-tool">"choices"</a>:  null
@@ -297,7 +297,7 @@ When this tool is enabled, the popups for identify and location will contain a b
     <a href="#type-any-tool"        >"type"</a>:     "directions",
     <a href="#title-any-tool"       >"title"</a>:    "Directions",
     <a href="#enabled-any-tool"     >"enabled"</a>:  true,
-    <a href="#icon-any-tool"        >"icon"</a>:     "directions_car",
+    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=directions_car" target="material">"directions_car"</a>,
     <a href="#order-any-tool"       >"order"</a>:    4,
     <a href="#position-any-tool"    >"position"</a>: "toolbar",
 } ] }
@@ -313,7 +313,7 @@ When a tool is selected, it's panel is displayed below the drop-down.
 { "tools": [ {
     <a href="#type-any-tool"        >"type"</a>:     "dropdown",
     <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     "arrow_drop_down_circle",
+    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=arrow_drop_down_circle" target="material">"arrow_drop_down_circle"</a>,
     <a href="#order-any-tool"       >"order"</a>:    1,
     <a href="#position-any-tool"    >"position"</a>: "toolbar",
 } ] }
@@ -330,7 +330,7 @@ The results of this search will be display in the panel, if [showPanel](#showPan
     <a href="#type-any-tool"          >"type"</a>:      "identify",
     <a href="#title-any-tool"         >"title"</a>:     "Identify",
     <a href="#enabled-any-tool"       >"enabled"</a>:   false,
-    <a href="#icon-any-tool"          >"icon"</a>:      "info_outline",
+    <a href="#icon-any-tool"          >"icon"</a>:      <a href="https://material.io/tools/icons/?icon=info_outline" target="material">"info_outline"</a>,
     <a href="#order-any-tool"         >"order"</a>:     4,
     <a href="#position-any-tool"      >"position"</a>:  "toolbar",
     <a href="#showPanel-identify-tool">"showPanel"</a>: false,
@@ -358,7 +358,7 @@ It allows the user to hide or show any layer, and to see the layer legend.
     <a href="#type-any-tool"        >"type"</a>:     "layers",
     <a href="#title-any-tool"       >"title"</a>:    "Layers",
     <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     "layers",
+    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=layers" target="material">"layers"</a>,
     <a href="#order-any-tool"       >"order"</a>:    3,
     <a href="#position-any-tool"    >"position"</a>: "menu",
 } ] }
@@ -398,7 +398,7 @@ Add a button to the toolbar, that shows a panel that allows the user to measure 
 { "tools": [ {
     <a href="#type-any-tool"        >"type"</a>:     "measure",
     <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     "straighten",
+    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=straighten" target="material">"straighten"</a>,
     <a href="#order-any-tool"       >"order"</a>:    2,
     <a href="#position-any-tool"    >"position"</a>: "toolbar",
 } ] }
@@ -414,7 +414,7 @@ When a tool is selected, it's panel is displayed below the toolbar.
 { "tools": [ {
     <a href="#type-any-tool"        >"type"</a>:     "menu",
     <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     "menu",
+    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=menu" target="material">"menu"</a>,
     <a href="#order-any-tool"       >"order"</a>:    1,
     <a href="#position-any-tool"    >"position"</a>: "toolbar",
 } ] }
@@ -461,12 +461,16 @@ The [icon](#icon-any-tool), [order](#order-any-tool), and [position](#position-a
 { "tools": [ {
     <a href="#type-any-tool"        >"type"</a>:     "query",
     <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     "question_answer",
+    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=question_answer" target="material">"question_answer"</a>,
     <a href="#order-any-tool"       >"order"</a>:    4,
     <a href="#position-any-tool"    >"position"</a>: "toolbar",
     <a href="#instance-query-tool"  >"instance"</a>: null
 } ] }
 </pre>
+
+### `instance` (Query Tool)
+`"instance"`: *String* *(REQUIRED)*  
+This must be the id of a query object.
 
 ## Scale Tool
 
@@ -501,7 +505,7 @@ The results are marked on the map, and displayed in a panel.
     <a href="#type-any-tool"        >"type"</a>:     "search",
     <a href="#title-any-tool"       >"title"</a>:    "Search",
     <a href="#enabled-any-tool"     >"enabled"</a>:  true,
-    <a href="#icon-any-tool"        >"icon"</a>:     "search",
+    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=search" target="material">"search"</a>,
     <a href="#order-any-tool"       >"order"</a>:    2,
     <a href="#position-any-tool"    >"position"</a>: "toolbar",
 } ] }
@@ -518,7 +522,7 @@ The feature can be copied to the selection, so it appears in this panel.
     <a href="#type-any-tool"        >"type"</a>:     "baseMaps",
     <a href="#title-any-tool"       >"title"</a>:    "Base Maps",
     <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     "map",
+    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=map" target="material">"map"</a>,
     <a href="#order-any-tool"       >"order"</a>:    3,
     <a href="#position-any-tool"    >"position"</a>: "menu",
     <a href="#choices-baseMaps-tool">"choices"</a>:  null
@@ -535,7 +539,7 @@ This is for debugging purposes.
     <a href="#type-any-tool"        >"type"</a>:     "version",
     <a href="#title-any-tool"       >"title"</a>:    "SMK Build Info",
     <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     "build",
+    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=build" target="material">"build"</a>,
     <a href="#order-any-tool"       >"order"</a>:    1,
     <a href="#position-any-tool"    >"position"</a>: "menu"
 } ] }
