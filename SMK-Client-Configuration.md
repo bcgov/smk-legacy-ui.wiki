@@ -339,7 +339,8 @@ The results of this search will be display in the panel, if [showPanel](#showPan
     <a href="#order-tool"         >"order"</a>:     4,
     <a href="#position-tool"      >"position"</a>:  "toolbar",
     <a href="#showpanel-identify-tool">"showPanel"</a>: false,
-    <a href="#tolerance-identify-tool">"tolerance"</a>: 5
+    <a href="#tolerance-identify-tool">"tolerance"</a>: 5,
+    <a href="#style-identify-tool"    >"style"</a>:     { ... }
 } ] }
 </pre>
 
@@ -352,6 +353,11 @@ Either way the results are still marked on the map, and clicked on to get a popu
 ### `tolerance` (Identify Tool)
 `"tolerance"`: *Number* *(OPTIONAL)*  
 The distance in pixels from the click point that feature must intersect to be found by this tool.
+
+### `style` (Identify Tool)
+`"style"`: *Object* *(OPTIONAL)*  
+The style used to render the feature markers.
+The object is a [style definition](#style-definition).
 
 ## Layers Tool
 
@@ -469,13 +475,19 @@ The [icon](#icon-tool), [order](#order-tool), and [position](#position-tool) can
     <a href="#icon-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=question_answer" target="material">"question_answer"</a>,
     <a href="#order-tool"       >"order"</a>:    4,
     <a href="#position-tool"    >"position"</a>: "toolbar",
-    <a href="#instance-query-tool"  >"instance"</a>: null
+    <a href="#instance-query-tool"  >"instance"</a>: null,
+    <a href="#style-query-tool"     >"style"</a>:    { ... }
 } ] }
 </pre>
 
 ### `instance` (Query Tool)
 `"instance"`: *String* *(REQUIRED)*  
 This must be the id of a query object.
+
+### `style` (Query Tool)
+`"style"`: *Object* *(OPTIONAL)*  
+The style used to render the feature markers.
+The object is a [style definition](#style-definition).
 
 ## Scale Tool
 
@@ -530,8 +542,14 @@ The feature can be copied to the selection, so it appears in this panel.
     <a href="#icon-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=map" target="material">"map"</a>,
     <a href="#order-tool"       >"order"</a>:    3,
     <a href="#position-tool"    >"position"</a>: "menu",
+    <a href="#style-select-tool">"style"</a>:    { ... }
 } ] }
 </pre>
+
+### `style` (Select Tool)
+`"style"`: *Object* *(OPTIONAL)*  
+The style used to render the feature markers.
+The object is a [style definition](#style-definition).
 
 ## Version Tool
 
@@ -608,6 +626,7 @@ All layer objects have these configuration properties:
     <a href="#attribution-layer"  >"attribution"</a>:   "Copyright 2018",
     <a href="#metadataurl-layer"  >"metadataUrl"</a>:   "http://catalogue/dataset/aca81811-4b08-4382-9af7-204e0b9d2448",
     <a href="#popuptemplate-layer">"popupTemplate"</a>: "&lt;div class=\"smk-header\">&lt;h3>{{ layer.title }}&lt;/h3>&lt;/div>",
+    <a href="#titleattribute-layer">"titleAttribute"</a>:"INTRID_SID",
     <a href="#attributes-layer"   >"attributes"</a>:    [ ... ],
     <a href="#queries-layer"      >"queries"</a>:       [ ... ]
 } ] }
@@ -689,6 +708,10 @@ feature.title
 feature.properties // object: attribute key:value
 ```
 
+### `titleAttribute` (Layer)
+`"titleAttribute"`: *String* *(OPTIONAL)*  
+The name of the attribute to use as the title for a feature from this layer.
+
 ### `attributes` (Layer)
 `"attributes"`: *Array[Object]* *(OPTIONAL)*  
 An array of [layer attribute objects](#layer-attribute).
@@ -740,8 +763,8 @@ Default is `true`.
     <a href="#id-layer-query"         >"id"</a>:          "species",
     <a href="#title-layer-query"      >"title"</a>:       "Find by species",
     <a href="#description-layer-query">"description"</a>: "Find fish points that match by species code or name.",
-    <a href="#layer-query-parameters" >"parameters"</a>:  [ ... ],
-    <a href="#layer-query-predicate"  >"predicate"</a>:   { ... }
+    <a href="#parameters-layer-query" >"parameters"</a>:  [ ... ],
+    <a href="#predicate-layer-query"  >"predicate"</a>:   { ... }
 } ] } ] }
 </pre>
 
@@ -1046,3 +1069,214 @@ The name of an attribute for this layer.
 ### `id` (Layer Query Predicate Operand)
 `"id"`: *String* *(REQUIRED)*  
 The id of a parameter defined in this query.
+
+
+
+
+## ESRI Dynamic Layer
+
+<pre>
+{ "layers": [ {
+    <a href="#id-layer"           >"id"</a>:            "layer1",
+    <a href="#type-layer"         >"type"</a>:          "esri-dynamic",
+    <a href="#title-layer"        >"title"</a>:         "Layer 1",
+    <a href="#opacity-layer"      >"opacity"</a>:       0.65,
+    <a href="#isvisible-layer"    >"isVisible"</a>:     true,
+    <a href="#isqueryable-layer"  >"isQueryable"</a>:   true,
+    <a href="#minscale-layer"     >"minScale"</a>:      500000,
+    <a href="#maxscale-layer"     >"maxScale"</a>:      0,
+    <a href="#attribution-layer"  >"attribution"</a>:   "Copyright 2018",
+    <a href="#metadataurl-layer"  >"metadataUrl"</a>:   "http://catalogue/dataset/aca81811-4b08-4382-9af7-204e0b9d2448",
+    <a href="#popuptemplate-layer">"popupTemplate"</a>: "&lt;div class=\"smk-header\">&lt;h3>{{ layer.title }}&lt;/h3>&lt;/div>",    
+    <a href="#titleattribute-layer">"titleAttribute"</a>:"INTRID_SID",
+    <a href="#attributes-layer"   >"attributes"</a>:    [ ... ],
+    <a href="#queries-layer"      >"queries"</a>:       [ ... ],
+    <a href="#mpcmid-esri-dynamic-layer"       >"mpcmId"</a>:        123,
+    <a href="#mpcmworkspace-esri-dynamic-layer">"mpcmWorkspace"</a>: "MPCM_ALL_PUB",
+    <a href="#serviceurl-esri-dynamic-layer"   >"serviceUrl"</a>:    "https://maps.gov.bc.ca/arcgis/rest/services/mpcm/bcgw/MapServer",
+    <a href="#dynamiclayers-esri-dynamic-layer">"dynamicLayers"</a>: [ ... ],
+} ] }
+</pre>
+
+### `mpcmId` (ESRI Dynamic Layer)
+`"mpcmId"`: *String* *(REQUIRED)*  
+The ID used for this layer in the DataBC Layer Catalog.
+
+### `mpcmWorkspace` (ESRI Dynamic Layer)
+`"mpcmWorkspace"`: *String* *(REQUIRED)*  
+The workspace used for this layer in the DataBC Layer Catalog.
+
+### `serviceUrl` (ESRI Dynamic Layer)
+`"serviceUrl"`: *String* *(REQUIRED)*  
+The URL for the DataBC Layer Catalog.
+
+### `dynamicLayers` (ESRI Dynamic Layer)
+`"dynamicLayers"`: *Array[String]* *(REQUIRED)*  
+A listing of dynamic layer configurations. 
+This will typically only contain one dynamic feature, which can be derived from the MPCM Layer Catalog.
+
+
+
+
+## WMS Layer
+
+<pre>
+{ "layers": [ {
+    <a href="#id-layer"           >"id"</a>:                "layer1",
+    <a href="#type-layer"         >"type"</a>:              "wms",
+    <a href="#title-layer"        >"title"</a>:             "Layer 1",
+    <a href="#opacity-layer"      >"opacity"</a>:           0.65,
+    <a href="#isvisible-layer"    >"isVisible"</a>:         true,
+    <a href="#isqueryable-layer"  >"isQueryable"</a>:       true,
+    <a href="#minscale-layer"     >"minScale"</a>:          500000,
+    <a href="#maxscale-layer"     >"maxScale"</a>:          0,
+    <a href="#attribution-layer"  >"attribution"</a>:       "Copyright 2018",
+    <a href="#metadataurl-layer"  >"metadataUrl"</a>:       "http://catalogue/dataset/aca81811-4b08-4382-9af7-204e0b9d2448",
+    <a href="#popuptemplate-layer">"popupTemplate"</a>:     "&lt;div class=\"smk-header\">&lt;h3>{{ layer.title }}&lt;/h3>&lt;/div>",        
+    <a href="#titleattribute-layer">"titleAttribute"</a>:"INTRID_SID",
+    <a href="#attributes-layer"   >"attributes"</a>:        [ ... ],
+    <a href="#queries-layer"      >"queries"</a>:           [ ... ],
+    <a href="#version-wms-layer"          >"version"</a>:           1.0.0,
+    <a href="#layername-wms-layer"        >"layerName"</a>:         "WHSE_TANTALIS.TA_CROWN_LEASES_SVW",
+    <a href="#stylename-wms-layer"        >"styleName"</a>:         "Lease_Applications_Tantalis_Colour_Filled",
+    <a href="#serviceurl-wms-layer"       >"serviceUrl"</a>:        "https://openmaps.gov.bc.ca/geo/pub/wms",
+    <a href="#geometryattribute-wms-layer">"geometryAttribute"</a>: "SHAPE"
+} ] }
+</pre>
+
+### `version` (WMS Layer)
+`"version"`: *String* *(OPTIONAL)*  
+The WMS version used for GetMap, GetFeatureInfo and GetCapabilities WMS requests.
+
+### `layerName` (WMS Layer)
+`"layerName"`: *String* *(REQUIRED)*  
+The name of the layer to use when making get map requests for the WMS layer.
+
+### `styleName` (WMS Layer)
+`"styleName"`: *String* *(OPTIONAL)*  
+The name of the style to use when making get map requests for the WMS layer.
+
+### `serviceUrl` (WMS Layer)
+`"serviceUrl"`: *String* *(REQUIRED)*  
+The URL for the WMS service.
+
+### `geometryAttribute` (WMS Layer)
+`"geometryAttribute"`: *String* *(OPTIONAL)*  
+The name of the layer attribute that contains the geometry.
+(Needed by the [`"identify"`](#identify-tool) tool).
+
+
+
+
+
+
+## Vector Layer
+
+<pre>
+{ "layers": [ {
+    <a href="#id-layer"           >"id"</a>:            "layer1",
+    <a href="#type-layer"         >"type"</a>:          "vector",
+    <a href="#title-layer"        >"title"</a>:         "Layer 1",
+    <a href="#opacity-layer"      >"opacity"</a>:       0.65,
+    <a href="#isvisible-layer"    >"isVisible"</a>:     true,
+    <a href="#isqueryable-layer"  >"isQueryable"</a>:   true,
+    <a href="#minscale-layer"     >"minScale"</a>:      500000,
+    <a href="#maxscale-layer"     >"maxScale"</a>:      0,
+    <a href="#attribution-layer"  >"attribution"</a>:   "Copyright 2018",
+    <a href="#metadataurl-layer"  >"metadataUrl"</a>:   "http://catalogue/dataset/aca81811-4b08-4382-9af7-204e0b9d2448",
+    <a href="#popuptemplate-layer">"popupTemplate"</a>: "&lt;div class=\"smk-header\">&lt;h3>{{ layer.title }}&lt;/h3>&lt;/div>",    
+    <a href="#titleattribute-layer">"titleAttribute"</a>:"INTRID_SID",
+    <a href="#attributes-layer"   >"attributes"</a>:    [ ... ],
+    <a href="#queries-layer"      >"queries"</a>:       [ ... ],
+    <a href="#useclustering-vector-layer">"useClustering"</a>: false,
+    <a href="#useheatmap-vector-layer"   >"useHeatmap"</a>:    false,
+    <a href="#useraw-vector-layer"       >"useRaw"</a>:        true,
+    <a href="#style-vector-layer"        >"style"</a>:         { ... },
+    <a href="#dataUrl-vector-layer"      >"dataUrl"</a>:       "@layer1",
+} ] }
+</pre>
+
+### `useClustering` (Vector Layer)
+`"useClustering"`: *Boolean* *(OPTIONAL)*  
+Indicates if the layer should also include point clustering. 
+Only relevant for point geometry layers.
+The default is `false`.
+
+### `useHeatmap` (Vector Layer)
+`"useHeatmap"`: *Boolean* *(OPTIONAL)*  
+Indicates if the layer should also include heatmap clustering. 
+Only relevant for point geometry layers.
+The default is `false`.
+
+### `useRaw` (Vector Layer)
+`"useRaw"`: *Boolean* *(OPTIONAL)*  
+Indicates if the layer should be displayed in its native form, with no heatmapping or clustering. 
+The default is `true`, unless clustering or heatmapping is enabled.
+
+### `style` (Vector Layer)
+`"style"`: *Object* *(OPTIONAL)*  
+The style used to render the layer.
+The object is a [style definition](#style-definition).
+
+### `dataUrl` (Vector Layer)
+`"dataUrl"`: *String* *(OPTIONAL)*  
+The URL that points to a GeoJSON file containing the vector data.
+If this property is missing, the [id](#id-layer) of layer identifies an attachment.
+
+
+
+
+## Style Definition
+
+The style definition object.
+
+<pre>
+style: {
+    <a href="#strokewidth-style-definition"  >"strokeWidth"</a>:   2,
+    <a href="#strokestyle-style-definition"  >"strokeStyle"</a>:   "solid",
+    <a href="#strokecolor-style-definition"  >"strokeColor"</a>:   "red",
+    <a href="#strokeopacity-style-definition">"strokeOpacity"</a>: 0.75,
+    <a href="#fillcolor-style-definition"    >"fillColor"</a>:     "#3a8f74"
+    <a href="#fillopacity-style-definition"  >"fillOpacity"</a>:   0.4,
+    <a href="#markerurl-style-definition"    >"markerUrl"</a>:     "foo.com/marker.png", 
+    <a href="#markersize-style-definition"   >"markerSize"</a>:    [ 30, 20 ],
+    <a href="#markeroffset-style-definition" >"markerOffset"</a>:  [ 15, 10 ]  
+}
+</pre>
+
+### `strokeWidth` (Style Definition)
+`"strokeWidth"`: *Number* *(OPTIONAL)*  
+Width of a line or polygon outline.
+
+### `strokeStyle` (Style Definition)
+`"strokeStyle"`: *String* *(OPTIONAL)*  
+Display style for a line or polygon outline (solid, dashed, dotted).
+
+### `strokeColor` (Style Definition)
+`"strokeColor"`: *String* *(OPTIONAL)*  
+The CSS-style color code for the line or polygon outline.
+
+### `strokeOpacity` (Style Definition)
+`"strokeOpacity"`: *Number* *(OPTIONAL)*  
+The opacity of the line or polygon outline.
+
+### `fillColor` (Style Definition)
+`"fillColor"`: *String* *(OPTIONAL)*  
+The CSS-style color code for the polygon fill.
+
+### `fillOpacity` (Style Definition)
+`"fillOpacity"`: *Number* *(OPTIONAL)*  
+The opacity for the polygon fill.
+
+### `markerUrl` (Style Definition)
+`"markerUrl"`: *String* *(OPTIONAL)*  
+The URL or attachment ID to use for custom point marker symbols.
+The attachment ID is prefixed with `@`.
+
+### `markerSize` (Style Definition)
+`"markerSize"`: *Array[Integer]* *(OPTIONAL)*  
+The size of the marker image, as array [ *`[WIDTH]`*, *`[HEIGHT]`* ].
+
+### `markerOffset` (Style Definition)
+`"markerOffset"`: *Array[Integer]* *(OPTIONAL)*  
+The offset of the marker image from the origin, as array [ *`[OFFSET-X]`*, *`[OFFSET-Y]`* ].
