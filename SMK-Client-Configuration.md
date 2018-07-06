@@ -8,19 +8,19 @@ Click on a key to get more information.
 
 <pre>
 {  
-    <a href="#metadata-configuration">"smkId"</a>:       "smk-demo-app",  
-    <a href="#metadata-configuration">"smkRevision"</a>: 1,  
-    <a href="#metadata-configuration">"createdBy"</a>:   "smk",  
-    <a href="#metadata-configuration">"published"</a>:   false,  
-    <a href="#metadata-configuration">"name"</a>:        "SMK Demo App",  
-    <a href="#metadata-configuration">"project"</a>:     "Demo",  
-    <a href="#viewer-configuration"  >"viewer"</a>:      { ... },  
-    <a href="#tool-configuration"    >"tools"</a>:       [ ... ],  
-    <a href="#layer-configuration"   >"layers"</a>:      [ ... ] 
+    <a href="#metadata">"smkId"</a>:       "smk-demo-app",  
+    <a href="#metadata">"smkRevision"</a>: 1,  
+    <a href="#metadata">"createdBy"</a>:   "smk",  
+    <a href="#metadata">"published"</a>:   false,  
+    <a href="#metadata">"name"</a>:        "SMK Demo App",  
+    <a href="#metadata">"project"</a>:     "Demo",  
+    <a href="#viewer"  >"viewer"</a>:      { ... },  
+    <a href="#tool"    >"tools"</a>:       [ ... ],  
+    <a href="#layer"   >"layers"</a>:      [ ... ] 
 }
 </pre>
 
-## Metadata Configuration
+## Metadata
 
 The configuration metadata is the name of the project, who created it, and where it is in it's lifetime.
 The values are controlled by the Admin UI, and there is no reason for the application to change them (except possibly `"name"`).
@@ -62,7 +62,7 @@ The name of the user (BCeID or IDIR) that created this Map Configuration.
 `"published"`: *Boolean*  *(REQUIRED)*  
 If `true`, this project is a published version; otherwise this is an editable, in progress version.
 
-## Viewer Configuration
+## Viewer
 `"viewer"`: *Object*  *(OPTIONAL)*   
 The viewer section of configuration controls general aspects of the map viewer itself.
 
@@ -126,7 +126,7 @@ The default value is 5, which shows the whole province of BC.
 
 
 
-## Tool Configuration
+## Tool
 `"tools"`: *Array[Object]*  *(OPTIONAL)*   
 The tools section of configuration controls which tools are available for the user.
 The `tools` array contains an object for each tool type being configured.
@@ -134,12 +134,12 @@ All tool objects have these configuration properties:
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"    >"type"</a>:     "about",
-    <a href="#title-any-tool"   >"title"</a>:    "About SMK",
-    <a href="#enabled-any-tool" >"enabled"</a>:  true,
-    <a href="#icon-any-tool"    >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=help" target="material">"help"</a>,
-    <a href="#order-any-tool"   >"order"</a>:    1,
-    <a href="#position-any-tool">"position"</a>: "toolbar"
+    <a href="#type-tool"    >"type"</a>:     "about",
+    <a href="#title-tool"   >"title"</a>:    "About SMK",
+    <a href="#enabled-tool" >"enabled"</a>:  true,
+    <a href="#icon-tool"    >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=help" target="material">"help"</a>,
+    <a href="#order-tool"   >"order"</a>:    1,
+    <a href="#position-tool">"position"</a>: "toolbar"
 } ] }
 </pre>
 
@@ -152,7 +152,7 @@ These are all the tool types available, click on one to see all the properties (
 <pre>
 { "tools": [
     { "type": <a href="#about-tool">"about"</a> },
-    { "type": <a href="#baseMaps-tool">"baseMaps"</a> },
+    { "type": <a href="#basemaps-tool">"baseMaps"</a> },
     { "type": <a href="#coordinate-tool">"coordinate"</a> },
     { "type": <a href="#directions-tool">"directions"</a> },
     { "type": <a href="#dropdown-tool">"dropdown"</a> },
@@ -173,12 +173,12 @@ These are all the tool types available, click on one to see all the properties (
 ] }
 </pre>
 
-### `type` (Any Tool)
+### `type` (Tool)
 `"type"`: *String* *(REQUIRED)*  
 The type of tool to configure.
 One of these options:
 [`"about"`](#about-tool),
-[`"baseMaps"`](#baseMaps-tool),
+[`"baseMaps"`](#basemaps-tool),
 [`"coordinate"`](#coordinate-tool),
 [`"directions"`](#directions-tool),
 [`"dropdown"`](#dropdown-tool),
@@ -198,7 +198,7 @@ One of these options:
 or 
 [`"zoom"`](#zoom-tool).
 
-### `title` (Any Tool)
+### `title` (Tool)
 `"title"`: *String* *(OPTIONAL)*  
 The title of this tool.
 How this property is used depends on the tool type.
@@ -206,25 +206,25 @@ Tools that display a button on a toolbar use this property for the button toolti
 Tools that show a panel use this property for the panel title.
 All tools have a default title, but setting this property will override it.
 
-### `enabled` (Any Tool)
+### `enabled` (Tool)
 `"enabled"`: *Boolean* *(OPTIONAL)*  
 If `true` then the tool will be available when the map starts.
 If `false`, then the tool will not be available.
 Most tools are not enabled by default.
 
-### `icon` (Any Tool)
+### `icon` (Tool)
 `"icon"`: *String* *(OPTIONAL)*  
 If the tool adds a button to a toolbar, this property gives the name of the icon to display on the button.
 The icon set used is the [Material Design Icons](https://material.io/tools/icons/?icon=query_builder&style=baseline).
 Each tool has a default value.
 
-### `order` (Any Tool)
+### `order` (Tool)
 `"order"`: *Integer* *(OPTIONAL)*  
 If the tool adds a button to a toolbar, this property controls the order in which the tools are added to the toolbar.
 The default value is `1`, but some tools have other values as their default.
 The tools are added left-to-right in ascending order.
 
-### `position` (Any Tool)
+### `position` (Tool)
 `"position"`: *String* *(OPTIONAL)*  
 If the tool adds a button to a toolbar, this property controls which toolbar gets the tool.
 The default is `"toolbar"`, but some tools have other default values.
@@ -239,12 +239,12 @@ It can be used to show any content that the application needs.
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"     >"type"</a>:     "about",
-    <a href="#title-any-tool"    >"title"</a>:    "About SMK",
-    <a href="#enabled-any-tool"  >"enabled"</a>:  false,
-    <a href="#icon-any-tool"     >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=help" target="material">"help"</a>,
-    <a href="#order-any-tool"    >"order"</a>:    1,
-    <a href="#position-any-tool" >"position"</a>: "toolbar",
+    <a href="#type-tool"     >"type"</a>:     "about",
+    <a href="#title-tool"    >"title"</a>:    "About SMK",
+    <a href="#enabled-tool"  >"enabled"</a>:  false,
+    <a href="#icon-tool"     >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=help" target="material">"help"</a>,
+    <a href="#order-tool"    >"order"</a>:    1,
+    <a href="#position-tool" >"position"</a>: "toolbar",
     <a href="#content-about-tool">"content"</a>:  null
 } ] }
 </pre>
@@ -263,13 +263,13 @@ If there is a need to restrict the set of base maps the user can choose from, th
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:     "baseMaps",
-    <a href="#title-any-tool"       >"title"</a>:    "Base Maps",
-    <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=map" target="material">"map"</a>,
-    <a href="#order-any-tool"       >"order"</a>:    3,
-    <a href="#position-any-tool"    >"position"</a>: "menu",
-    <a href="#choices-baseMaps-tool">"choices"</a>:  null
+    <a href="#type-tool"        >"type"</a>:     "baseMaps",
+    <a href="#title-tool"       >"title"</a>:    "Base Maps",
+    <a href="#enabled-tool"     >"enabled"</a>:  false,
+    <a href="#icon-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=map" target="material">"map"</a>,
+    <a href="#order-tool"       >"order"</a>:    3,
+    <a href="#position-tool"    >"position"</a>: "menu",
+    <a href="#choices-basemaps-tool">"choices"</a>:  null
 } ] }
 </pre>
 
@@ -285,8 +285,8 @@ This display shows the current latitude and longitude of the mouse cursor.
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:     "coordinate",
-    <a href="#enabled-any-tool"     >"enabled"</a>:  false,
+    <a href="#type-tool"        >"type"</a>:     "coordinate",
+    <a href="#enabled-tool"     >"enabled"</a>:  false,
 } ] }
 </pre>
 
@@ -299,12 +299,12 @@ When this tool is enabled, the popups for identify and location will contain a b
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:     "directions",
-    <a href="#title-any-tool"       >"title"</a>:    "Directions",
-    <a href="#enabled-any-tool"     >"enabled"</a>:  true,
-    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=directions_car" target="material">"directions_car"</a>,
-    <a href="#order-any-tool"       >"order"</a>:    4,
-    <a href="#position-any-tool"    >"position"</a>: "toolbar",
+    <a href="#type-tool"        >"type"</a>:     "directions",
+    <a href="#title-tool"       >"title"</a>:    "Directions",
+    <a href="#enabled-tool"     >"enabled"</a>:  true,
+    <a href="#icon-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=directions_car" target="material">"directions_car"</a>,
+    <a href="#order-tool"       >"order"</a>:    4,
+    <a href="#position-tool"    >"position"</a>: "toolbar",
 } ] }
 </pre>
 
@@ -316,11 +316,11 @@ When a tool is selected, it's panel is displayed below the drop-down.
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:     "dropdown",
-    <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=arrow_drop_down_circle" target="material">"arrow_drop_down_circle"</a>,
-    <a href="#order-any-tool"       >"order"</a>:    1,
-    <a href="#position-any-tool"    >"position"</a>: "toolbar",
+    <a href="#type-tool"        >"type"</a>:     "dropdown",
+    <a href="#enabled-tool"     >"enabled"</a>:  false,
+    <a href="#icon-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=arrow_drop_down_circle" target="material">"arrow_drop_down_circle"</a>,
+    <a href="#order-tool"       >"order"</a>:    1,
+    <a href="#position-tool"    >"position"</a>: "toolbar",
 } ] }
 </pre>
 
@@ -332,13 +332,13 @@ The results of this search will be display in the panel, if [showPanel](#showPan
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"          >"type"</a>:      "identify",
-    <a href="#title-any-tool"         >"title"</a>:     "Identify",
-    <a href="#enabled-any-tool"       >"enabled"</a>:   false,
-    <a href="#icon-any-tool"          >"icon"</a>:      <a href="https://material.io/tools/icons/?icon=info_outline" target="material">"info_outline"</a>,
-    <a href="#order-any-tool"         >"order"</a>:     4,
-    <a href="#position-any-tool"      >"position"</a>:  "toolbar",
-    <a href="#showPanel-identify-tool">"showPanel"</a>: false,
+    <a href="#type-tool"          >"type"</a>:      "identify",
+    <a href="#title-tool"         >"title"</a>:     "Identify",
+    <a href="#enabled-tool"       >"enabled"</a>:   false,
+    <a href="#icon-tool"          >"icon"</a>:      <a href="https://material.io/tools/icons/?icon=info_outline" target="material">"info_outline"</a>,
+    <a href="#order-tool"         >"order"</a>:     4,
+    <a href="#position-tool"      >"position"</a>:  "toolbar",
+    <a href="#showpanel-identify-tool">"showPanel"</a>: false,
     <a href="#tolerance-identify-tool">"tolerance"</a>: 5
 } ] }
 </pre>
@@ -360,12 +360,12 @@ It allows the user to hide or show any layer, and to see the layer legend.
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:     "layers",
-    <a href="#title-any-tool"       >"title"</a>:    "Layers",
-    <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=layers" target="material">"layers"</a>,
-    <a href="#order-any-tool"       >"order"</a>:    3,
-    <a href="#position-any-tool"    >"position"</a>: "menu",
+    <a href="#type-tool"        >"type"</a>:     "layers",
+    <a href="#title-tool"       >"title"</a>:    "Layers",
+    <a href="#enabled-tool"     >"enabled"</a>:  false,
+    <a href="#icon-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=layers" target="material">"layers"</a>,
+    <a href="#order-tool"       >"order"</a>:    3,
+    <a href="#position-tool"    >"position"</a>: "menu",
 } ] }
 </pre>
 
@@ -376,9 +376,9 @@ If the [`"identify"`](#identify-tool) or [`"directions"`](#directions-tool) tool
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:     "location",
-    <a href="#title-any-tool"       >"title"</a>:    "Location",
-    <a href="#enabled-any-tool"     >"enabled"</a>:  true,
+    <a href="#type-tool"        >"type"</a>:     "location",
+    <a href="#title-tool"       >"title"</a>:    "Location",
+    <a href="#enabled-tool"     >"enabled"</a>:  true,
 } ] }
 </pre>
 
@@ -390,8 +390,8 @@ Adds markup tools to the map.
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:     "markup",
-    <a href="#enabled-any-tool"     >"enabled"</a>:  false,
+    <a href="#type-tool"        >"type"</a>:     "markup",
+    <a href="#enabled-tool"     >"enabled"</a>:  false,
 } ] }
 </pre>
 
@@ -401,11 +401,11 @@ Add a button to the toolbar, that shows a panel that allows the user to measure 
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:     "measure",
-    <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=straighten" target="material">"straighten"</a>,
-    <a href="#order-any-tool"       >"order"</a>:    2,
-    <a href="#position-any-tool"    >"position"</a>: "toolbar",
+    <a href="#type-tool"        >"type"</a>:     "measure",
+    <a href="#enabled-tool"     >"enabled"</a>:  false,
+    <a href="#icon-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=straighten" target="material">"straighten"</a>,
+    <a href="#order-tool"       >"order"</a>:    2,
+    <a href="#position-tool"    >"position"</a>: "toolbar",
 } ] }
 </pre>
 
@@ -417,11 +417,11 @@ When a tool is selected, it's panel is displayed below the toolbar.
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:     "menu",
-    <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=menu" target="material">"menu"</a>,
-    <a href="#order-any-tool"       >"order"</a>:    1,
-    <a href="#position-any-tool"    >"position"</a>: "toolbar",
+    <a href="#type-tool"        >"type"</a>:     "menu",
+    <a href="#enabled-tool"     >"enabled"</a>:  false,
+    <a href="#icon-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=menu" target="material">"menu"</a>,
+    <a href="#order-tool"       >"order"</a>:    1,
+    <a href="#position-tool"    >"position"</a>: "toolbar",
 } ] }
 </pre>
 
@@ -433,8 +433,8 @@ Adds an overview map in the bottom-right corner of the map.
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:     "minimap",
-    <a href="#enabled-any-tool"     >"enabled"</a>:  false,
+    <a href="#type-tool"        >"type"</a>:     "minimap",
+    <a href="#enabled-tool"     >"enabled"</a>:  false,
 } ] }
 </pre>
 
@@ -444,8 +444,8 @@ If this tool is enabled, then the user is able to change the center location of 
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:     "pan",
-    <a href="#enabled-any-tool"     >"enabled"</a>:  false,
+    <a href="#type-tool"        >"type"</a>:     "pan",
+    <a href="#enabled-tool"     >"enabled"</a>:  false,
 } ] }
 </pre>
 
@@ -454,21 +454,21 @@ If this tool is enabled, then the user is able to change the center location of 
 Add a button to the toolbar, that shows a panel containing an input form.
 When user fills out the form and clicks the 'Search' button, a query is performed on a layer, and the results are shown at bottom of the panel, as well as on the map.
 
-The queries are defined on layer objects, this tool needs to know which query to use.
-The [instance](#instance-query-tool) property must contain the id of the query object (which is associated with a layer).
+The [queries](#queries-layer) are defined on layer objects, this tool needs to know which query to use.
+The [instance](#instance-query-tool) property must contain the id of the [query object](#layer-query) (which is associated with a layer).
 
 This tool is the only one that can appear multiple times in the map configuration, but each one must have a different [instance](#instance-query-tool) value.
 
 The title of the panel and tool button come from the query.
-The [icon](#icon-any-tool), [order](#order-any-tool), and [position](#position-any-tool) can be different for each [instance](#instance-query-tool) value.
+The [icon](#icon-tool), [order](#order-tool), and [position](#position-tool) can be different for each [instance](#instance-query-tool) value.
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:     "query",
-    <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=question_answer" target="material">"question_answer"</a>,
-    <a href="#order-any-tool"       >"order"</a>:    4,
-    <a href="#position-any-tool"    >"position"</a>: "toolbar",
+    <a href="#type-tool"        >"type"</a>:     "query",
+    <a href="#enabled-tool"     >"enabled"</a>:  false,
+    <a href="#icon-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=question_answer" target="material">"question_answer"</a>,
+    <a href="#order-tool"       >"order"</a>:    4,
+    <a href="#position-tool"    >"position"</a>: "toolbar",
     <a href="#instance-query-tool"  >"instance"</a>: null
 } ] }
 </pre>
@@ -484,10 +484,10 @@ This display shows the current scale, and a ruler showing the real ground distan
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:       "scale",
-    <a href="#enabled-any-tool"     >"enabled"</a>:    false,
-    <a href="#showFactor-scale-tool">"showFactor"</a>: true
-    <a href="#showBar-scale-tool"   >"showBar"</a>:    true
+    <a href="#type-tool"        >"type"</a>:       "scale",
+    <a href="#enabled-tool"     >"enabled"</a>:    false,
+    <a href="#showfactor-scale-tool">"showFactor"</a>: true
+    <a href="#showbar-scale-tool"   >"showBar"</a>:    true
 } ] }
 </pre>
 
@@ -507,12 +507,12 @@ The results are marked on the map, and displayed in a panel.
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:     "search",
-    <a href="#title-any-tool"       >"title"</a>:    "Search",
-    <a href="#enabled-any-tool"     >"enabled"</a>:  true,
-    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=search" target="material">"search"</a>,
-    <a href="#order-any-tool"       >"order"</a>:    2,
-    <a href="#position-any-tool"    >"position"</a>: "toolbar",
+    <a href="#type-tool"        >"type"</a>:     "search",
+    <a href="#title-tool"       >"title"</a>:    "Search",
+    <a href="#enabled-tool"     >"enabled"</a>:  true,
+    <a href="#icon-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=search" target="material">"search"</a>,
+    <a href="#order-tool"       >"order"</a>:    2,
+    <a href="#position-tool"    >"position"</a>: "toolbar",
 } ] }
 </pre>
 
@@ -524,13 +524,12 @@ The feature can be copied to the selection, so it appears in this panel.
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:     "baseMaps",
-    <a href="#title-any-tool"       >"title"</a>:    "Base Maps",
-    <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=map" target="material">"map"</a>,
-    <a href="#order-any-tool"       >"order"</a>:    3,
-    <a href="#position-any-tool"    >"position"</a>: "menu",
-    <a href="#choices-baseMaps-tool">"choices"</a>:  null
+    <a href="#type-tool"        >"type"</a>:     "baseMaps",
+    <a href="#title-tool"       >"title"</a>:    "Base Maps",
+    <a href="#enabled-tool"     >"enabled"</a>:  false,
+    <a href="#icon-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=map" target="material">"map"</a>,
+    <a href="#order-tool"       >"order"</a>:    3,
+    <a href="#position-tool"    >"position"</a>: "menu",
 } ] }
 </pre>
 
@@ -541,12 +540,12 @@ This is for debugging purposes.
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:     "version",
-    <a href="#title-any-tool"       >"title"</a>:    "SMK Build Info",
-    <a href="#enabled-any-tool"     >"enabled"</a>:  false,
-    <a href="#icon-any-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=build" target="material">"build"</a>,
-    <a href="#order-any-tool"       >"order"</a>:    1,
-    <a href="#position-any-tool"    >"position"</a>: "menu"
+    <a href="#type-tool"        >"type"</a>:     "version",
+    <a href="#title-tool"       >"title"</a>:    "SMK Build Info",
+    <a href="#enabled-tool"     >"enabled"</a>:  false,
+    <a href="#icon-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=build" target="material">"build"</a>,
+    <a href="#order-tool"       >"order"</a>:    1,
+    <a href="#position-tool"    >"position"</a>: "menu"
 } ] }
 </pre>
 
@@ -556,10 +555,10 @@ If this tool is enabled, then the user is able to change the zoom level of the m
 
 <pre>
 { "tools": [ {
-    <a href="#type-any-tool"        >"type"</a>:        "zoom",
-    <a href="#enabled-any-tool"     >"enabled"</a>:     false,
-    <a href="#mouseWheel-zoom-tool" >"mouseWheel"</a>:  true,
-    <a href="#doubleClick-zoom-tool">"doubleClick"</a>: true,
+    <a href="#type-tool"        >"type"</a>:        "zoom",
+    <a href="#enabled-tool"     >"enabled"</a>:     false,
+    <a href="#mousewheel-zoom-tool" >"mouseWheel"</a>:  true,
+    <a href="#doubleclick-zoom-tool">"doubleClick"</a>: true,
     <a href="#box-zoom-tool"        >"box"</a>:         true,
     <a href="#control-zoom-tool"    >"control"</a>:     true
 } ] }
@@ -587,30 +586,30 @@ If `true`, then there are zoom-in, zoom-out buttons on the map.
 
 
 
-## Layer Configuration
+## Layer
 
 `"layers"`: *Array[Object]*  *(OPTIONAL)*   
 The layers section of the configuration determines the layers that displayed above the base map.
 The `layers` array contains an object for each layer that can be shown on the map.
 The first layer object in the array is the top-most layer shown on the map, and the first layer in the [`"layers"`](#layers-tool) panel.
 
-All tool objects have these configuration properties:
+All layer objects have these configuration properties:
 
 <pre>
 { "layers": [ {
-    <a href="#id-any-layer"           >"id"</a>:            "layer1",
-    <a href="#type-any-layer"         >"type"</a>:          "esri-dynamic",
-    <a href="#title-any-layer"        >"title"</a>:         "Layer 1",
-    <a href="#opacity-any-layer"      >"opacity"</a>:       0.65,
-    <a href="#isVisible-any-layer"    >"isVisible"</a>:     true,
-    <a href="#isQueryable-any-layer"  >"isQueryable"</a>:   true,
-    <a href="#minScale-any-layer"     >"minScale"</a>:      500000,
-    <a href="#maxScale-any-layer"     >"maxScale"</a>:      0,
-    <a href="#attribution-any-layer"  >"attribution"</a>:   "Copyright 2018",
-    <a href="#metadataUrl-any-layer"  >"metadataUrl"</a>:   "http://catalogue/dataset/aca81811-4b08-4382-9af7-204e0b9d2448",
-    <a href="#popupTemplate-any-layer">"popupTemplate"</a>: "&lt;div class=\"smk-header\">&lt;h3>**{{ layer.title }}&lt;/h3>&lt;/div>",
-    <a href="#attributes-any-layer"   >"attributes"</a>:    [ ... ],
-    <a href="#queries-any-layer"      >"queries"</a>:       [ ... ]
+    <a href="#id-layer"           >"id"</a>:            "layer1",
+    <a href="#type-layer"         >"type"</a>:          "esri-dynamic",
+    <a href="#title-layer"        >"title"</a>:         "Layer 1",
+    <a href="#opacity-layer"      >"opacity"</a>:       0.65,
+    <a href="#isvisible-layer"    >"isVisible"</a>:     true,
+    <a href="#isqueryable-layer"  >"isQueryable"</a>:   true,
+    <a href="#minscale-layer"     >"minScale"</a>:      500000,
+    <a href="#maxscale-layer"     >"maxScale"</a>:      0,
+    <a href="#attribution-layer"  >"attribution"</a>:   "Copyright 2018",
+    <a href="#metadataurl-layer"  >"metadataUrl"</a>:   "http://catalogue/dataset/aca81811-4b08-4382-9af7-204e0b9d2448",
+    <a href="#popuptemplate-layer">"popupTemplate"</a>: "&lt;div class=\"smk-header\">&lt;h3>{{ layer.title }}&lt;/h3>&lt;/div>",
+    <a href="#attributes-layer"   >"attributes"</a>:    [ ... ],
+    <a href="#queries-layer"      >"queries"</a>:       [ ... ]
 } ] }
 </pre>
 
@@ -619,13 +618,13 @@ There are the types of layers that can configured:
 - [`"wms"`](#wms-layer)
 - [`"vector"`](#vector-layer)
 
-### `id` (Any Layer)
+### `id` (Layer)
 `"id"`: *String* *(REQUIRED)*  
 The unique identifier for the layer.
 This **MUST** be unique within the configuration.
 Conventionally it is all lowercase with `-` separating words.
 
-### `type` (Any Layer)
+### `type` (Layer)
 `"type"`: *String* *(REQUIRED)*  
 The type of layer object.
 One of these options:
@@ -634,46 +633,46 @@ One of these options:
 or
 [`"vector"`](#vector-layer).
 
-### `title` (Any Layer)
+### `title` (Layer)
 `"title"`: *String* *(REQUIRED)*  
 The title to show in the [`"layers"`](#layers-tool) panel.
 
-### `opacity` (Any Layer)
+### `opacity` (Layer)
 `"opacity"`: *Number* *(REQUIRED)*  
 The value can be from 0 (completely transparent, invisible) to 1 (opaque).
 This opacity value is applied over any opacity that may already configured for the layer on the server where it rendered.
 
-### `isVisible` (Any Layer)
+### `isVisible` (Layer)
 `"isVisible"`: *Boolean* *(OPTIONAL)*  
 Should the layer be visible on startup?
 Default is `false`.
 
-### `isQueryable` (Any Layer)
+### `isQueryable` (Layer)
 `"isQueryable"`: *Boolean* *(OPTIONAL)*  
 Is the layer able to be used for [`"identify"`](#identify-tool) tool?
 Default is `true`.
 
-### `minScale` (Any Layer)
+### `minScale` (Layer)
 `"minScale"`: *Number* *(OPTIONAL)*  
 This value is the denominator of the scale value.
 The default is `0`, which means it is not used.
 The layer is visible if the current scale is greater than the minimum scale value for the layer.
 
-### `maxScale` (Any Layer)
+### `maxScale` (Layer)
 `"maxScale"`: *Number* *(OPTIONAL)*  
 This value is the denominator of the scale value.
 The default is `0`, which means it is not used.
 The layer is visible if the current scale is less than the maximum scale value for the layer.
 
-### `attribution` (Any Layer)
+### `attribution` (Layer)
 `"attribution"`: *String* *(OPTIONAL)*  
 Copyright details and attribution to be displayed in the map viewer container.
 
-### `metadataUrl` (Any Layer)
+### `metadataUrl` (Layer)
 `"metadataUrl"`: *String* *(OPTIONAL)*  
 The URL used for linking to a metadata source.
 
-### `popupTemplate` (Any Layer)
+### `popupTemplate` (Layer)
 `"popupTemplate"`: *String* *(OPTIONAL)*  
 A string that contains a [Vue](https://vuejs.org/) template.
 The template is used to construct the popup that appears when presenting a feature, in the [`"identify"`](#identify-tool), [`"query"`](#query-tool), and [`"select"`](#select-tool) tools.
@@ -690,20 +689,20 @@ feature.title
 feature.properties // object: attribute key:value
 ```
 
-### `attributes` (Any Layer)
+### `attributes` (Layer)
 `"attributes"`: *Array[Object]* *(OPTIONAL)*  
-An array of [layer attribute objects](#layer-attribute-configuration).
+An array of [layer attribute objects](#layer-attribute).
 Used to control how feature attributes appear in the popup that is used by the [`"identify"`](#identify-tool), [`"query"`](#query-tool), and [`"select"`](#select-tool) tools.
 The order of the attribute objects, is the order they will appear in the popup.
 If this property is `null` or missing, then the popup will show all the attributes of the feature, using the internal field names.
 If this property is an empty array (`[]`), then no attributes will be shown for the feature.
 
-### `queries` (Any Layer)
+### `queries` (Layer)
 `"queries"`: *Array[Object]* *(OPTIONAL)*  
-An array of [layer query objects](#layer-query-configuration).
+An array of [layer query objects](#layer-query).
 Used to define the queries that be executed against this layer.
 
-## Layer Attribute Configuration
+## Layer Attribute
 
 <pre>
 { "layers": [ { "id": "fish-points", attributes: [ {
@@ -734,7 +733,7 @@ The title for the attribute to show the feature popup.
 Should the attribute be visible in the popup?
 Default is `true`.
 
-## Layer Query Configuration
+## Layer Query
 
 <pre>
 { "layers": [ { "id": "fish-points", queries: [ {
@@ -762,17 +761,17 @@ A longer description of the query, that is shown on the panel above the query pa
 
 ### `parameters` (Layer Query)
 `"parameters"`: *Array[Object]* *(REQUIRED)*  
-An array of [layer query parameter objects](#layer-query-parameter-configuration).
+An array of [layer query parameter objects](#layer-query-parameter).
 Used to define the parameters that the user must provide the query.
 
 ### `predicate` (Layer Query)
 `"predicate"`: *Object* *(REQUIRED)*  
-A [layer query predicate object](#layer-query-predicate-configuration).
+A [layer query predicate object](#layer-query-predicate).
 Used to define the query that is to be executed against the layer.
 
 ## Layer Query Parameter
 
-Configures a parameter that will be used by the [query predicate](#layer-query-predicate-configuration).
+Configures a parameter that will be used by the [query predicate](#layer-query-predicate).
 
 <pre>
 { "layers": [ { "id": "fish-points", queries: [ { "id": "species", parameters: [ {
@@ -810,7 +809,7 @@ or
 
 ## Constant Layer Query Parameter
 
-Use a constant parameter to provide a constant value to the [query predicate](#layer-query-predicate-configuration).
+Use a constant parameter to provide a constant value to the [query predicate](#layer-query-predicate).
 If the [title](#title-layer-query-parameter) is configured, then the constant is shown in query form, otherwise it is hidden.
 
 <pre>
@@ -823,7 +822,7 @@ If the [title](#title-layer-query-parameter) is configured, then the constant is
 
 ## Input Layer Query Parameter
 
-Use an input parameter to provide a value to the [query predicate](#layer-query-predicate-configuration) that comes from the user entering into an input field.
+Use an input parameter to provide a value to the [query predicate](#layer-query-predicate) that comes from the user entering into an input field.
 
 <pre>
 { "layers": [ { "id": "fish-points", queries: [ { "id": "species", parameters: [ {
@@ -836,7 +835,7 @@ Use an input parameter to provide a value to the [query predicate](#layer-query-
 
 ## Select Layer Query Parameter
 
-Use a select parameter to provide a value to the [query predicate](#layer-query-predicate-configuration) that comes from the user picking a value from a drop-down list.
+Use a select parameter to provide a value to the [query predicate](#layer-query-predicate) that comes from the user picking a value from a drop-down list.
 
 <pre>
 { "layers": [ { "id": "fish-points", queries: [ { "id": "species", parameters: [ {
@@ -854,7 +853,7 @@ An array of `{ title, value }` objects to populate a drop-down list.
 
 ## Select Unique Layer Query Parameter
 
-Use a select parameter to provide a value to the [query predicate](#layer-query-predicate-configuration) that comes from the user picking a value from a drop-down list.
+Use a select parameter to provide a value to the [query predicate](#layer-query-predicate) that comes from the user picking a value from a drop-down list.
 The drop-down list is populated dynamically from the layer by finding all unique values for [uniqueAttribute]().
 If the request to populate the drop-down fails, the drop-down field changes to an input field.
 The [choices](#choices-select-layer-query-parameter) property may be used as well to provide a fall-back. 
