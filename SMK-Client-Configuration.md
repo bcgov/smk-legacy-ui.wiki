@@ -15,8 +15,8 @@ Click on a key to get more information.
     <a href="#metadata-configuration">"name"</a>:        "SMK Demo App",  
     <a href="#metadata-configuration">"project"</a>:     "Demo",  
     <a href="#viewer-configuration"  >"viewer"</a>:      { ... },  
-    <a href="#tools-configuration"   >"tools"</a>:       [ ... ],  
-    <a href="#layers-configuration"  >"layers"</a>:      [ ... ] 
+    <a href="#tool-configuration"    >"tools"</a>:       [ ... ],  
+    <a href="#layer-configuration"   >"layers"</a>:      [ ... ] 
 }
 </pre>
 
@@ -126,7 +126,7 @@ The default value is 5, which shows the whole province of BC.
 
 
 
-## Tools
+## Tool Configuration
 `"tools"`: *Array[Object]*  *(OPTIONAL)*   
 The tools section of configuration controls which tools are available for the user.
 The `tools` array contains an object for each tool type being configured.
@@ -587,7 +587,7 @@ If `true`, then there are zoom-in, zoom-out buttons on the map.
 
 
 
-## Layers
+## Layer Configuration
 
 `"layers"`: *Array[Object]*  *(OPTIONAL)*   
 The layers section of the configuration determines the layers that displayed above the base map.
@@ -621,39 +621,429 @@ There are the types of layers that can configured:
 
 ### `id` (Any Layer)
 `"id"`: *String* *(REQUIRED)*  
+The unique identifier for the layer.
+This **MUST** be unique within the configuration.
+Conventionally it is all lowercase with `-` separating words.
 
 ### `type` (Any Layer)
 `"type"`: *String* *(REQUIRED)*  
+The type of layer object.
+One of these options:
+[`"esri-dynamic"`](#esri-dynamic-layer),
+[`"wms"`](#wms-layer),
+or
+[`"vector"`](#vector-layer).
 
 ### `title` (Any Layer)
 `"title"`: *String* *(REQUIRED)*  
+The title to show in the [`"layers"`](#layers-tool) panel.
 
 ### `opacity` (Any Layer)
-`"opacity"`: *Number* *(OPTIONAL)*  
+`"opacity"`: *Number* *(REQUIRED)*  
+The value can be from 0 (completely transparent, invisible) to 1 (opaque).
+This opacity value is applied over any opacity that may already configured for the layer on the server where it rendered.
 
 ### `isVisible` (Any Layer)
 `"isVisible"`: *Boolean* *(OPTIONAL)*  
+Should the layer be visible on startup?
+Default is `false`.
 
 ### `isQueryable` (Any Layer)
 `"isQueryable"`: *Boolean* *(OPTIONAL)*  
+Is the layer able to be used for [`"identify"`](#identify-tool) tool?
+Default is `true`.
 
 ### `minScale` (Any Layer)
 `"minScale"`: *Number* *(OPTIONAL)*  
+This value is the denominator of the scale value.
+The default is `0`, which means it is not used.
+The layer is visible if the current scale is greater than the minimum scale value for the layer.
 
 ### `maxScale` (Any Layer)
 `"maxScale"`: *Number* *(OPTIONAL)*  
+This value is the denominator of the scale value.
+The default is `0`, which means it is not used.
+The layer is visible if the current scale is less than the maximum scale value for the layer.
 
 ### `attribution` (Any Layer)
 `"attribution"`: *String* *(OPTIONAL)*  
+Copyright details and attribution to be displayed in the map viewer container.
 
 ### `metadataUrl` (Any Layer)
 `"metadataUrl"`: *String* *(OPTIONAL)*  
+The URL used for linking to a metadata source.
 
 ### `popupTemplate` (Any Layer)
 `"popupTemplate"`: *String* *(OPTIONAL)*  
+A string that contains a [Vue](https://vuejs.org/) template.
+The template is used to construct the popup that appears when presenting a feature, in the [`"identify"`](#identify-tool), [`"query"`](#query-tool), and [`"select"`](#select-tool) tools.
+The model that is available to the template:
+```javascript
+// layer configuration
+layer.id 
+layer.title
+layer.attributes // array of objects: { visible, title, name }
+
+// current feature
+feature.id
+feature.title
+feature.properties // object: attribute key:value
+```
 
 ### `attributes` (Any Layer)
 `"attributes"`: *Array[Object]* *(OPTIONAL)*  
+An array of [layer attribute objects](#layer-attribute-configuration).
+Used to control how feature attributes appear in the popup that is used by the [`"identify"`](#identify-tool), [`"query"`](#query-tool), and [`"select"`](#select-tool) tools.
+The order of the attribute objects, is the order they will appear in the popup.
+If this property is `null` or missing, then the popup will show all the attributes of the feature, using the internal field names.
+If this property is an empty array (`[]`), then no attributes will be shown for the feature.
 
 ### `queries` (Any Layer)
 `"queries"`: *Array[Object]* *(OPTIONAL)*  
+An array of [layer query objects](#layer-query-configuration).
+Used to define the queries that be executed against this layer.
+
+## Layer Attribute Configuration
+
+<pre>
+{ "layers": [ { "id": "fish-points", attributes: [ {
+    <a href="#id-layer-attribute"     >"id"</a>:      "species-code",
+    <a href="#name-layer-attribute"   >"name"</a>:    "SPECIES_CODE",
+    <a href="#title-layer-attribute"  >"title"</a>:   "Species Code",
+    <a href="#visible-layer-attribute">"visible"</a>: true
+} ] } ] }
+</pre>
+
+### `id` (Layer Attribute)
+`"id"`: *String* *(REQUIRED)*  
+The unique identifier for the layer attribute.
+This **MUST** be unique within the layer attribute list.
+Conventionally it is all lowercase with `-` separating words.
+
+### `name` (Layer Attribute)
+`"name"`: *String* *(REQUIRED)*  
+The internal name of the attribute.
+This must match an attribute name in the feature.
+
+### `title` (Layer Attribute)
+`"title"`: *String* *(REQUIRED)*  
+The title for the attribute to show the feature popup.
+
+### `visible` (Layer Attribute)
+`"visible"`: *Boolean* *(OPTIONAL)*  
+Should the attribute be visible in the popup?
+Default is `true`.
+
+## Layer Query Configuration
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ {
+    <a href="#id-layer-query"         >"id"</a>:          "species",
+    <a href="#title-layer-query"      >"title"</a>:       "Find by species",
+    <a href="#description-layer-query">"description"</a>: "Find fish points that match by species code or name.",
+    <a href="#layer-query-parameters" >"parameters"</a>:  [ ... ],
+    <a href="#layer-query-predicate"  >"predicate"</a>:   { ... }
+} ] } ] }
+</pre>
+
+### `id` (Layer Query)
+`"id"`: *String* *(REQUIRED)*  
+The unique identifier for the query.
+This **MUST** be unique within the layer query list.
+Conventionally it is all lowercase with `-` separating words.
+
+### `title` (Layer Query)
+`"title"`: *String* *(REQUIRED)*  
+The title for the query, that will be uses for the [`"query"`](#query-tool) tool button.
+
+### `description` (Layer Query)
+`"description"`: *String* *(REQUIRED)*  
+A longer description of the query, that is shown on the panel above the query parameter form.
+
+### `parameters` (Layer Query)
+`"parameters"`: *Array[Object]* *(REQUIRED)*  
+An array of [layer query parameter objects](#layer-query-parameter-configuration).
+Used to define the parameters that the user must provide the query.
+
+### `predicate` (Layer Query)
+`"predicate"`: *Object* *(REQUIRED)*  
+A [layer query predicate object](#layer-query-predicate-configuration).
+Used to define the query that is to be executed against the layer.
+
+## Layer Query Parameter
+
+Configures a parameter that will be used by the [query predicate](#layer-query-predicate-configuration).
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", parameters: [ {
+    <a href="#id-layer-query-parameter"         >"id"</a>:    "species-name",
+    <a href="#title-layer-query-parameter"      >"title"</a>: "Species Name or Code",
+    <a href="#value-layer-query-parameter"      >"value"</a>: "salmon",
+    <a href="#type-layer-query-parameter"       >"type"</a>:  "input"
+} ] } ] } ] }
+</pre>
+
+### `id` (Layer Query Parameter)
+`"id"`: *String* *(REQUIRED)*  
+The unique identifier for the parameter.
+This **MUST** be unique within the layer query parameter list.
+Conventionally it is all lowercase with `-` separating words.
+
+### `title` (Layer Query Parameter)
+`"title"`: *String* *(REQUIRED)*  
+The title to show in query form for this parameter.
+
+### `value` (Layer Query Parameter)
+`"value"`: *String* *(OPTIONAL)*  
+The default value for the parameter.
+If not provided, the user **MUST** provide a value to execute the query.
+
+### `type` (Layer Query Parameter)
+`"type"`: *String* *(REQUIRED)*  
+The type of form entry field to use.
+One of these options:
+[`"constant"`](#constant-layer-query-parameter),
+[`"input"`](#input-layer-query-parameter),
+[`"select"`](#select-layer-query-parameter),
+or
+[`"select-unique"`](#select-unique-layer-query-parameter).
+
+## Constant Layer Query Parameter
+
+Use a constant parameter to provide a constant value to the [query predicate](#layer-query-predicate-configuration).
+If the [title](#title-layer-query-parameter) is configured, then the constant is shown in query form, otherwise it is hidden.
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", parameters: [ {
+    <a href="#id-layer-query-parameter"         >"id"</a>:    "species-name",
+    <a href="#value-layer-query-parameter"      >"value"</a>: "salmon",
+    <a href="#type-layer-query-parameter"       >"type"</a>:  "constant"
+} ] } ] } ] }
+</pre>
+
+## Input Layer Query Parameter
+
+Use an input parameter to provide a value to the [query predicate](#layer-query-predicate-configuration) that comes from the user entering into an input field.
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", parameters: [ {
+    <a href="#id-layer-query-parameter"         >"id"</a>:    "species-name",
+    <a href="#title-layer-query-parameter"      >"title"</a>: "Species Name or Code",
+    <a href="#value-layer-query-parameter"      >"value"</a>: "salmon",
+    <a href="#type-layer-query-parameter"       >"type"</a>:  "input"
+} ] } ] } ] }
+</pre>
+
+## Select Layer Query Parameter
+
+Use a select parameter to provide a value to the [query predicate](#layer-query-predicate-configuration) that comes from the user picking a value from a drop-down list.
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", parameters: [ {
+    <a href="#id-layer-query-parameter"            >"id"</a>:      "species-name",
+    <a href="#title-layer-query-parameter"         >"title"</a>:   "Species Name or Code",
+    <a href="#value-layer-query-parameter"         >"value"</a>:   "salmon",
+    <a href="#type-layer-query-parameter"          >"type"</a>:    "select",
+    <a href="#choices-select-layer-query-parameter">"choices"</a>: [ ... ]
+} ] } ] } ] }
+</pre>
+
+### `choices` (Select Layer Query Parameter)
+`"choices"`: *Array[Object]* *(REQUIRED)*  
+An array of `{ title, value }` objects to populate a drop-down list.
+
+## Select Unique Layer Query Parameter
+
+Use a select parameter to provide a value to the [query predicate](#layer-query-predicate-configuration) that comes from the user picking a value from a drop-down list.
+The drop-down list is populated dynamically from the layer by finding all unique values for [uniqueAttribute]().
+If the request to populate the drop-down fails, the drop-down field changes to an input field.
+The [choices](#choices-select-layer-query-parameter) property may be used as well to provide a fall-back. 
+
+**DO NOT** use this parameter type if you know the number of unique values will be more than a few hundred.
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", parameters: [ {
+    <a href="#id-layer-query-parameter"                        >"id"</a>:              "species-name",
+    <a href="#title-layer-query-parameter"                     >"title"</a>:           "Species Code",            
+    <a href="#type-layer-query-parameter"                      >"type"</a>:            "select-unique",
+    <a href="#uniqueattribute-select-unique-layer-query-parameter">"uniqueAttribute"</a>: "SPECIES_CODE"
+} ] } ] } ] }
+</pre>
+
+### `uniqueAttribute` (Select Layer Query Parameter)
+`"uniqueAttribute"`: *Array[Object]* *(REQUIRED)*  
+The name of the attribute on the layer that will be queried to find all unique values.
+
+## Layer Query Predicate
+
+Defines the query to be executed against the layer.
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", predicate: {
+    <a href="#operator-layer-query-predicate" >"operator"</a>:  "or",
+    "arguments": [ ... ],
+} ] } ] } ] }
+</pre>
+
+### `operator` (Layer Query Predicate)
+`"operator"`: *String* *(REQUIRED)*  
+The operation to apply to the arguments.
+One of these options:
+[`"and"`](#layer-query-predicate-and-operator),
+[`"or"`](#layer-query-predicate-or-operator),
+[`"not"`](#layer-query-predicate-not-operator),
+[`"equals"`](#layer-query-predicate-equals-operator),
+[`"less-than"`](#layer-query-predicate-less-than-operator),
+[`"greater-than"`](#layer-query-predicate-greater-than-operator),
+[`"contains"`](#layer-query-predicate-contains-operator),
+[`"starts-with"`](#layer-query-predicate-starts-with-operator),
+or
+[`"ends-with"`](#ends-with-operator-layer-query-predicate).
+
+## Layer Query Predicate AND Operator
+
+The query predicate holds if **ALL** of it's arguments hold.
+There must be at least one argument.
+The arguments are [layer query predicate](#layer-query-predicate) objects.
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", predicate: {
+    <a href="#operator-layer-query-predicate"   >"operator"</a>:  "and",
+    "arguments": [ ... ],
+} ] } ] } ] }
+</pre>
+
+## Layer Query Predicate OR Operator
+
+The query predicate holds if **AT LEAST ONE** of it's arguments hold.
+There must be at least one argument.
+The argument are [layer query predicate](#layer-query-predicate) objects.
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", predicate: {
+    <a href="#operator-layer-query-predicate"   >"operator"</a>:  "or",
+    "arguments": [ ... ],
+} ] } ] } ] }
+</pre>
+
+## Layer Query Predicate NOT Operator
+
+The query predicate holds if it's argument fails.
+There must be **EXACTLY** one argument.
+The argument is a [layer query predicate](#layer-query-predicate) object.
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", predicate: {
+    <a href="#operator-layer-query-predicate"   >"operator"</a>:  "not",
+    "arguments": [ ... ],
+} ] } ] } ] }
+</pre>
+
+## Layer Query Predicate EQUALS Operator
+
+The query predicate holds if the first operand equals the second operand.
+There must be exactly 2 arguments.
+The arguments are [layer query predicate operand](#layer-query-predicate-operand) objects.
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", predicate: {
+    <a href="#operator-layer-query-predicate"   >"operator"</a>:  "equals",
+    "arguments": [ ... ],
+} ] } ] } ] }
+</pre>
+
+## Layer Query Predicate LESS-THAN Operator
+
+The query predicate holds if the first operand is strictly less than the second operand.
+There must be exactly 2 arguments.
+The arguments are [layer query predicate operand](#layer-query-predicate-operand) objects.
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", predicate: {
+    <a href="#operator-layer-query-predicate"   >"operator"</a>:  "less-than",
+    "arguments": [ ... ],
+} ] } ] } ] }
+</pre>
+
+## Layer Query Predicate GREATER-THAN Operator
+
+The query predicate holds if the first operand is strictly greater than the second operand.
+There must be exactly 2 arguments.
+The arguments are [layer query predicate operand](#layer-query-predicate-operand) objects.
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", predicate: {
+    <a href="#operator-layer-query-predicate"   >"operator"</a>:  "greater-than",
+    "arguments": [ ... ],
+} ] } ] } ] }
+</pre>
+
+## Layer Query Predicate CONTAINS Operator
+
+The query predicate holds if the first operand contains the second operand.
+There must be exactly 2 arguments.
+The arguments are [layer query predicate operand](#layer-query-predicate-operand) objects.
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", predicate: {
+    <a href="#operator-layer-query-predicate"   >"operator"</a>:  "contains",
+    "arguments": [ ... ],
+} ] } ] } ] }
+</pre>
+
+## Layer Query Predicate STARTS-WITH Operator
+
+The query predicate holds if the first operand starts with the second operand.
+There must be exactly 2 arguments.
+The arguments are [layer query predicate operand](#layer-query-predicate-operand) objects.
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", predicate: {
+    <a href="#operator-layer-query-predicate"   >"operator"</a>:  "starts-with",
+    "arguments": [ ... ],
+} ] } ] } ] }
+</pre>
+
+## Layer Query Predicate END-WITH Operator
+
+The query predicate holds if the first operand ends with the second operand.
+There must be exactly 2 arguments.
+The arguments are [layer query predicate operand](#layer-query-predicate-operand) objects.
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", predicate: {
+    <a href="#operator-layer-query-predicate"   >"operator"</a>:  "ends-with",
+    "arguments": [ ... ],
+} ] } ] } ] }
+</pre>
+
+## Layer Query Predicate Operand
+
+Defines an operand of a predicate of a query to be executed against the layer.
+
+<pre>
+{ "layers": [ { "id": "fish-points", queries: [ { "id": "species", predicate: { "operator": "equals", arguments: [
+    {
+        <a href="#operand-layer-query-predicate-operand">"operand"</a>: "attribute",
+        <a href="#name-layer-query-predicate-operand"   >"name"</a>:    "FISH_SPECIES"
+    },
+    {
+        <a href="#operand-layer-query-predicate-operand">"operand"</a>: "parameter",
+        <a href="#id-layer-query-predicate-operand"     >"id"</a>:      "species"
+    }
+] } } ] } ] } ] }
+</pre>
+
+### `operand` (Layer Query Predicate Operand)
+`"operand"`: *String* *(REQUIRED)*  
+If the operand is `"attribute"`, the [name](#name-layer-query-predicate-operand) property is the name of an attribute for the layer.
+
+If the operand is `"parameter"`, the [id](#id-layer-query-predicate-operand) property is the id of a parameter defined in this query.
+
+### `name` (Layer Query Predicate Operand)
+`"name"`: *String* *(REQUIRED)*  
+The name of an attribute for this layer.
+
+### `id` (Layer Query Predicate Operand)
+`"id"`: *String* *(REQUIRED)*  
+The id of a parameter defined in this query.
