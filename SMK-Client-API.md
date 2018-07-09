@@ -48,7 +48,7 @@ This selector must match exactly one element, otherwise a fatal error occurs.
 
 The value of this attribute is a selector that identifies the element(s) that will contain the map's title.
 This selector may match more than one element, all will get the same text.
-The map title is taken from the `name` property in the configuration (see below for more information).
+The map title is taken from the [`name`](SMK-Client-Configuration#name-metadata) property in the configuration.
 
 ### `smk-base-url` attribute
 
@@ -64,7 +64,7 @@ This overrides the URL that is derived from the location of `smk.js`.
 The URL of the smks-api service.
 When a SMK app is being tested from the admin UI, this attribute tells SMK how to contact the smks-api service so the locations of attachments can be resolved.
 
-When the SMK app is exported, all the attachments are included in the export package, and contact with the service is unnecessary. This attribute would not normally be used in deployed application.
+When the SMK app is exported, all the attachments are included in the export package, and contact with the service is unnecessary. This attribute would not normally be used in a deployed application.
 
 ### `smk-config` attribute
 
