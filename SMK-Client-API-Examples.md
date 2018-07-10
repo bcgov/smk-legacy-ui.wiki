@@ -4,7 +4,10 @@
 
 For the following examples, the reader should assume the following:
 
-- There is a file `index.html` hosted at **https://example.com/demo**. The comment marks where the examples insert the SMK `<script>` element.
+- There is a site at **https://example.com/demo**, this will be the base for the URLs used below.
+
+- There is a file `index.html` hosted at URL above.  
+The comment marks where the examples insert the SMK `<script>` element.
 ```html
 <!DOCTYPE html>
 <html>
@@ -115,9 +118,23 @@ For the following examples, the reader should assume the following:
 ```
 
 
-The examples will provide setup that gives the `<script>` element and the URL that is being requested.
+The examples will provide a setup that gives the `<script>` element and the parameters for URL that is being requested.
+The URL parameters (if any) are presented in a list for ease of reading, and the [`URL`]() is linked to the properly formatted URL.
 If multiple setups are provided for an example, it is asserted that they all have exactly the same effect.
 
+The setup will have a `<script>` element heading, followed by the URL parameters:
+
+### Setup example
+
+`<script>` element
+```html
+<script src="smk.js"
+    smk-config="show-tool=baseMaps"
+></script>
+```
+
+[`https://example.com/demo?`](https://example.com/demo?smk-show-tool=baseMaps)
+- `smk-show-tool=baseMaps`
 
 
 
@@ -126,12 +143,12 @@ If multiple setups are provided for an example, it is asserted that they all hav
 Using default configuration.
 
 ### Setup 1A
-- `<script>` element
+`<script>` element
 ```html
 <script src="smk.js"></script>
 ```
 
-- URL [https://example.com/demo](https://example.com/demo)
+[`https://example.com/demo?`](https://example.com/demo)
 
 ### Result 1
 
@@ -149,43 +166,51 @@ The `<script>` element doesn't specify a map configuration file, so the default 
 
 ## Example 2
 
-Loading configuration from a file.
+Loading configuration from a URL.
+
 
 ### Setup 2A
-- `<script>` element
+`<script>` element
 ```html
 <script src="smk.js"></script>
 ```
 
-- URL [https://example.com/demo ? **smk-show-tool=baseMaps** & **smk-hide-tool=markup** & **smk-config={"name":"Test App","viewer":{"baseMap":"Streets"}}**](https://example.com/demo?smk-show-tool=baseMaps&smk-hide-tool=markup&smk-config={"name":"Test%20App","viewer":{"baseMap":"Streets"}})
+[`https://example.com/demo?`](https://example.com/demo?smk-show-tool=baseMaps&smk-hide-tool=markup&smk-config={"name":"Test%20App","viewer":{"baseMap":"Streets"}})
+- `smk-show-tool=baseMaps`
+- `smk-hide-tool=markup`
+- `smk-config={"name":"Test App","viewer":{"baseMap":"Streets"}}`
+
 
 ### Setup 2B
-- `<script>` element
+`<script>` element
 ```html
 <script src="smk.js"
     smk-config="show-tool=baseMaps|hide-tool=markup|{&quot;name&quot;:&quot;Test App&quot;,&quot;viewer&quot;:{&quot;baseMap&quot;:&quot;Streets&quot;}}"
 ></script>
 ```
 
-- URL [https://example.com/demo](https://example.com/demo)
+[`https://example.com/demo?`](https://example.com/demo)
+
 
 ### Setup 2C
-- `<script>` element
+`<script>` element
 ```html
 <script src="smk.js"
     smk-config="map-config.json"
 ></script>
 ```
 
-- URL [https://example.com/demo](https://example.com/demo)
+[`https://example.com/demo?`](https://example.com/demo)
+
 
 ### Setup 2D
-- `<script>` element
+`<script>` element
 ```html
 <script src="smk.js"></script>
 ```
 
-- URL [https://example.com/demo ? **smk-config=map-config.json**](https://example.com/demo?smk-config=map-config.json)
+[`https://example.com/demo?`](https://example.com/demo?smk-config=map-config.json)
+- `smk-config=map-config.json`
 
 ### Result 2
 
@@ -204,34 +229,39 @@ Loading configuration from a file.
 Loading layers.
 
 ### Setup 3A
-- `<script>` element
+`<script>` element
 ```html
 <script src="smk.js"
     smk-config="map-config.json|wms-layer.json|show-tool=layers"
 ></script>
 ```
+[`https://example.com/demo?`](https://example.com/demo)
 
-- URL [https://example.com/demo](https://example.com/demo)
 
 ### Setup 3B
-- `<script>` element
+`<script>` element
 ```html
 <script src="smk.js"
     smk-config="map-config.json|show-tool=layers"
 ></script>
 ```
 
-- URL [https://example.com/demo ? **config=wms-layer.json**](https://example.com/demo?config=wms-layer.json)
+[`https://example.com/demo?`](https://example.com/demo?smk-config=wms-layer.json)
+- `smk-config=wms-layer.json`
+
 
 ### Setup 3C
-- `<script>` element
+`<script>` element
 ```html
 <script src="smk.js"
     smk-config="map-config.json"
 ></script>
 ```
 
-- URL [https://example.com/demo ? **show-tool=layers** & **layer=https://openmaps.gov.bc.ca/geo/pub/wms,WHSE_TANTALIS.TA_CROWN_LEASES_SVW,Lease-Applications-Tantalis-Colour-Filled,Lease Applications - Tantalis - Colour Filled**](https://example.com/demo?show-tool=layers&layer=https%3a%2f%2fopenmaps.gov.bc.ca%2fgeo%2fpub%2fwms,WHSE_TANTALIS.TA_CROWN_LEASES_SVW,Lease-Applications-Tantalis-Colour-Filled,Lease%20Applications%20-%20Tantalis%20-%20Colour%20Filled)
+[`https://example.com/demo?`](https://example.com/demo?show-tool=layers&layer=https%3a%2f%2fopenmaps.gov.bc.ca%2fgeo%2fpub%2fwms,WHSE_TANTALIS.TA_CROWN_LEASES_SVW,Lease-Applications-Tantalis-Colour-Filled,Lease%20Applications%20-%20Tantalis%20-%20Colour%20Filled)
+- `smk-config=wms-layer.json`
+- `layer=https://openmaps.gov.bc.ca/geo/pub/wms,WHSE_TANTALIS.TA_CROWN_LEASES_SVW,Lease-Applications-Tantalis-Colour-Filled,Lease Applications - Tantalis - Colour Filled`
+
 
 ### Result 3
 
