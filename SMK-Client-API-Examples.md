@@ -68,6 +68,19 @@ The comment marks where the examples insert the SMK `<script>` element.
 }
 ```
 
+- There is a file `kamloops.json` in same folder as `index.html`.
+```json
+{
+    "viewer": {
+        "location": {
+            "extent": null,
+            "center": [ -120.38298432016748, 50.677415757969214 ],
+            "zoom": 11
+        }
+    }
+}
+```
+
 - There is a file `wms-layer.json` in same folder as `index.html`.
 ```json
 {
@@ -122,11 +135,10 @@ The examples will provide a setup that gives the `<script>` element and the para
 The URL parameters (if any) are presented in a list for ease of reading, and the [`URL`]() is linked to the properly formatted URL.
 If multiple setups are provided for an example, it is asserted that they all have exactly the same effect.
 
-The setup will have a `<script>` element heading, followed by the URL parameters:
+An example with a `<script>` element, followed by the URL to be invoked:
 
 ### Setup example
 
-`<script>` element
 ```html
 <script src="smk.js"
     smk-config="show-tool=baseMaps"
@@ -143,7 +155,6 @@ The setup will have a `<script>` element heading, followed by the URL parameters
 Using default configuration.
 
 ### Setup 1A
-`<script>` element
 ```html
 <script src="smk.js"></script>
 ```
@@ -170,7 +181,6 @@ Loading configuration from a URL.
 
 
 ### Setup 2A
-`<script>` element
 ```html
 <script src="smk.js"></script>
 ```
@@ -182,7 +192,6 @@ Loading configuration from a URL.
 
 
 ### Setup 2B
-`<script>` element
 ```html
 <script src="smk.js"
     smk-config="show-tool=baseMaps|hide-tool=markup|{&quot;name&quot;:&quot;Test App&quot;,&quot;viewer&quot;:{&quot;baseMap&quot;:&quot;Streets&quot;}}"
@@ -193,7 +202,6 @@ Loading configuration from a URL.
 
 
 ### Setup 2C
-`<script>` element
 ```html
 <script src="smk.js"
     smk-config="map-config.json"
@@ -204,7 +212,6 @@ Loading configuration from a URL.
 
 
 ### Setup 2D
-`<script>` element
 ```html
 <script src="smk.js"></script>
 ```
@@ -226,10 +233,9 @@ Loading configuration from a URL.
 
 ## Example 3
 
-Loading layers.
+Loading a layer.
 
 ### Setup 3A
-`<script>` element
 ```html
 <script src="smk.js"
     smk-config="map-config.json|wms-layer.json|show-tool=layers"
@@ -239,7 +245,6 @@ Loading layers.
 
 
 ### Setup 3B
-`<script>` element
 ```html
 <script src="smk.js"
     smk-config="map-config.json|show-tool=layers"
@@ -251,7 +256,6 @@ Loading layers.
 
 
 ### Setup 3C
-`<script>` element
 ```html
 <script src="smk.js"
     smk-config="map-config.json"
@@ -275,3 +279,137 @@ Loading layers.
 
 ### Discussion 3
 
+
+
+## Example 4
+
+Setting location of map.
+
+### Setup 4A
+```html
+<script src="smk.js"
+    smk-config="victoria.json"
+></script>
+```
+[`https://example.com/demo?`](https://example.com/demo)
+
+
+### Setup 4B
+```html
+<script src="smk.js"></script>
+```
+
+[`https://example.com/demo?`](https://example.com/demo?smk-config=victoria.json)
+- `smk-config=victoria.json`
+
+
+### Setup 4C
+```html
+<script src="smk.js"
+    smk-config="ll=-123.65114,48.53077|z=10"
+></script>
+```
+
+[`https://example.com/demo?`](https://example.com/demo)
+
+
+
+### Setup 4D
+```html
+<script src="smk.js"></script>
+```
+
+[`https://example.com/demo?`](https://example.com/demo?smk-z=10&smk-ll=-123.65114,48.53077)
+- `smk-z=10`
+- `smk-ll=-123.65114,48.53077`
+
+
+### Setup 4E
+```html
+<script src="smk.js"></script>
+```
+
+[`https://example.com/demo?`](https://example.com/demo?smk-center=-123.65114,48.53077,10)
+- `smk-center=-123.65114,48.53077,10`
+
+
+### Setup 4F
+```html
+<script src="smk.js"></script>
+```
+
+[`https://example.com/demo?`](https://example.com/demo?smk-extent=-124.0750,48.3087,-123.2273,48.7519)
+- `smk-extent=-124.0750,48.3087,-123.2273,48.7519`
+
+
+### Result 4
+
+- The map fills browser window.
+- The window/tab has title 'SMK Default Map'.
+- These tools are available: directions, location, search, and markup.
+- Map is centered over southern Vancouver Island.
+- The base map is 'Topographic'.
+
+
+
+## Example 5
+
+Changing URL parameter prefix.
+
+### Setup 5A
+```html
+<script src="smk.js"
+    smk-config="victoria.json|?foo-"
+></script>
+```
+[`https://example.com/demo?`](https://example.com/demo?smk-config=kamloops.json)
+- `smk-config=kamloops.json`
+
+
+### Setup 5C
+```html
+<script src="smk.js"
+    smk-config="?foo-|victoria.json"
+></script>
+```
+
+[`https://example.com/demo?`](https://example.com/demo?foo-config=kamloops.json)
+- `foo-config=kamloops.json`
+
+
+### Setup 5C
+```html
+<script src="smk.js"
+    smk-config="kamloops.json|?foo-"
+></script>
+```
+
+[`https://example.com/demo?`](https://example.com/demo?foo-config=victoria.json)
+- `foo-config=victoria.json`
+
+
+
+### Setup 5D
+```html
+<script src="smk.js"
+    smk-config="?"
+></script>
+```
+
+[`https://example.com/demo?`](https://example.com/demo?config=victoria.json)
+- `config=victoria.json`
+
+
+### Result 5
+
+- The map fills browser window.
+- The window/tab has title 'SMK Default Map'.
+- These tools are available: directions, location, search, and markup.
+- Map is centered over southern Vancouver Island.
+- The base map is 'Topographic'.
+
+### Discussion 5
+
+The order of configuration sources in `smk-config` attribute is important.
+URL parameters that don't match the prefix are ignored.
+The URL parameter prefix can be empty.
