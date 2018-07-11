@@ -471,7 +471,7 @@ Configuring tools.
 ### Setup 7A
 ```html
 <script src="smk.js"
-    smk-config="show-tool=scale|{&quot;tools&quot;:[&quot;type&quot;:&quot;scale&quot;,&quot;showFactor&quot;:false]}"
+    smk-config="show-tool=scale|{&quot;tools&quot;:[{&quot;type&quot;:&quot;scale&quot;,&quot;showFactor&quot;:false}]}"
 ></script>
 ```
 [`https://example.com/demo?`](https://example.com/demo?)
@@ -485,7 +485,7 @@ Configuring tools.
 ```
 
 [`https://example.com/demo?`](https://example.com/demo?smk-show-tool=all)
-- `smk-config={"tools":["type":"scale","showFactor":false]}`
+- `smk-config={"tools":[{"type":"scale","showFactor":false}]}`
 
 
 ### Setup 7C
@@ -493,9 +493,9 @@ Configuring tools.
 <script src="smk.js"></script>
 ```
 
-[`https://example.com/demo?`](https://example.com/demo?smk-show-tool=scale&smk-config={"tools":["type":"scale","showFactor":false]})
+[`https://example.com/demo?`](https://example.com/demo?smk-show-tool=scale&smk-config={"tools":[{"type":"scale","showFactor":false}]})
 - `smk-show-tool=scale`
-- `smk-config={"tools":["type":"scale","showFactor":false]}`
+- `smk-config={"tools":[{"type":"scale","showFactor":false}]}`
 
 ### Result 7
 
