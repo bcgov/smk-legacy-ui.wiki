@@ -366,7 +366,7 @@ Changing URL parameter prefix.
 - `smk-config=kamloops.json`
 
 
-### Setup 5C
+### Setup 5B
 ```html
 <script src="smk.js"
     smk-config="?foo-|victoria.json"
@@ -413,3 +413,95 @@ Changing URL parameter prefix.
 The order of configuration sources in `smk-config` attribute is important.
 URL parameters that don't match the prefix are ignored.
 The URL parameter prefix can be empty.
+
+
+
+
+## Example 6
+
+Enabling tools.
+
+### Setup 6A
+```html
+<script src="smk.js"
+    smk-config="show-tool=all"
+></script>
+```
+[`https://example.com/demo?`](https://example.com/demo?)
+
+
+### Setup 6B
+```html
+<script src="smk.js"></script>
+```
+
+[`https://example.com/demo?`](https://example.com/demo?smk-show-tool=all)
+- `smk-show-tool=all`
+
+
+### Setup 6C
+```html
+<script src="smk.js"
+    smk-config="?smk-|show-tool=about,baseMaps,coordinate,identify,layers"
+></script>
+```
+
+[`https://example.com/demo?`](https://example.com/demo?smk-show-tool=measure,menu,minimap&smk-show-tool=pan,scale,select,zoom)
+- `smk-show-tool=pan,scale,select,zoom`
+- `smk-show-tool=measure,menu,minimap`
+
+### Result 6
+
+- The map fills browser window.
+- The window/tab has title 'SMK Default Map'.
+- These tools are available: about, baseMaps, coordinate, directions, identify, layers, location, markup, measure, menu, minimap, pan, scale, search, select, and zoom. 
+- The base map is 'Topographic'.
+
+### Discussion 6
+
+The `all` tool stands for all tools.
+The order of tools that tools are enabled doesn't control their position.
+
+
+
+## Example 7
+
+Configuring tools.
+
+### Setup 7A
+```html
+<script src="smk.js"
+    smk-config="show-tool=scale|{&quot;tools&quot;:[&quot;type&quot;:&quot;scale&quot;,&quot;showFactor&quot;:false]}"
+></script>
+```
+[`https://example.com/demo?`](https://example.com/demo?)
+
+
+### Setup 7B
+```html
+<script src="smk.js"
+    smk-config="show-tool=scale|?smk-"
+></script>
+```
+
+[`https://example.com/demo?`](https://example.com/demo?smk-show-tool=all)
+- `smk-config={"tools":["type":"scale","showFactor":false]}`
+
+
+### Setup 7C
+```html
+<script src="smk.js"></script>
+```
+
+[`https://example.com/demo?`](https://example.com/demo?smk-show-tool=scale&smk-config={"tools":["type":"scale","showFactor":false]})
+- `smk-show-tool=scale`
+- `smk-config={"tools":["type":"scale","showFactor":false]}`
+
+### Result 7
+
+- The map fills browser window.
+- The window/tab has title 'SMK Default Map'.
+- These tools are available: directions, location, scale, search, and markup.
+- The scale display doesn't show the scale factor.
+- The base map is 'Topographic'.
+
