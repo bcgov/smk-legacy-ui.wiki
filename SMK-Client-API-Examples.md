@@ -570,10 +570,10 @@ Running an ad-hoc query.
 <script src="smk.js"></script>
 ```
 
-[`https://example.com/demo?`](https://example.com/demo?smk-config=wms-layer.json&smk-config=wms-layer-attributes.json&smk-query=whse-tantalis-ta-crown-leases-svw,and,TENURE_STATUS=ACCEPTED)
+[`https://example.com/demo?`](https://example.com/demo?smk-config=wms-layer.json&smk-config=wms-layer-attributes.json&smk-query=whse-tantalis-ta-crown-leases-svw,and,TENURE_STATUS=%22ACCEPTED%22)
 - `smk-config=wms-layer.json`
 - `smk-config=wms-layer-attributes.json`
-- `smk-query=whse-tantalis-ta-crown-leases-svw,and,TENURE_STATUS=ACCEPTED`
+- `smk-query=whse-tantalis-ta-crown-leases-svw,and,TENURE_STATUS="ACCEPTED"`
 
 
 ### Setup 8B
