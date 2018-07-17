@@ -240,7 +240,22 @@ Any layers that loaded into the configuration after this shortcut will not affec
 - *`[ZOOM]`* is a zoom level from 1 and 30.
 - *`[LAYER-ID]`* is the identifier of a layer object.
 - *`[CONJUNCTION]`* is either "`and`" or "`or`".
-- *`[CLAUSE]`* is "[attribute name] [operator] [value]", where [operator] is either `like`, `=`, `<`, `<=`, `>`, or `>=`.
+- *`[CLAUSE]`* is {attribute name}{operator}{value}
+
+    {attribute name} is the internal name of attribute in layer (NOTE: this is `attribute.name`, and not `attribute.id`)
+
+    {operator} is one of:
+    - `=` (equals)
+    - `<` (less than)
+    - `<=` (less than or equal)
+    - `>` (greater than)
+    - `>=` (greater than or equal)
+    - `~` (contains)
+    - `^~` (starts with)
+    - `$~` (ends with)
+
+    {value} is being compared with {attribute name}. It can be a number or a `"`-surrounded string.
+
 - *`[MPCM-ID]`* is the identifier of a MPCM layer.
 - *`[TITLE]`* is a title
 - *`[LAYER-NAME]`* is the WMS name of a layer.
