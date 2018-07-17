@@ -130,6 +130,59 @@ The comment marks where the examples insert the SMK `<script>` element.
 }
 ```
 
+- There is a file `wms-layer-query.json` in same folder as `index.html`.
+```json
+{
+    "viewer": {
+        "activeTool": "query--whse-tantalis-ta-crown-leases-svw--query1",
+    },
+    "tools": [
+        {
+            "type": "query",
+            "instance": "whse-tantalis-ta-crown-leases-svw--query1",
+            "onActivate": "execute",
+        }
+    ],
+    "layers": [
+        {
+            "id": "whse-tantalis-ta-crown-leases-svw",
+            "queries": [
+                {
+                    "id": "query1",
+                    "title": "Tenure Status",
+                    "description": "Find features for a given Tenure Status",
+                    "parameters": [
+                        {
+                            "id": "param1",
+                            "type": "constant",
+                            "value": "ACCEPTED"
+                        }
+                    ],
+                    "predicate": {
+                        "operator": "and",
+                        "arguments": [
+                            {
+                                "operator": "equals",
+                                "arguments": [
+                                    {
+                                        "operand": "attribute",
+                                        "name": "TENURE_STATUS"
+                                    },
+                                    {
+                                        "operand": "parameter",
+                                        "id": "param1"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}
+```
+
 
 The examples will provide a setup that gives the `<script>` element and the parameters for URL that is being requested.
 The URL parameters (if any) are presented in a list for ease of reading, and the [`URL`]() is linked to the properly formatted URL.
@@ -505,3 +558,46 @@ Configuring tools.
 - The scale display doesn't show the scale factor.
 - The base map is 'Topographic'.
 
+
+
+
+## Example 8
+
+Running an ad-hoc query.
+
+### Setup 8B
+```html
+<script src="smk.js"></script>
+```
+
+[`https://example.com/demo?`](https://example.com/demo?smk-config=wms-layer.json&smk-config=wms-layer-attributes.json&smk-query=whse-tantalis-ta-crown-leases-svw,and,TENURE_STATUS=ACCEPTED)
+- `smk-config=wms-layer.json`
+- `smk-config=wms-layer-attributes.json`
+- `smk-query=whse-tantalis-ta-crown-leases-svw,and,TENURE_STATUS=ACCEPTED`
+
+
+### Setup 8B
+```html
+<script src="smk.js"></script>
+```
+
+[`https://example.com/demo?`](https://example.com/demo?smk-config=wms-layer.json&smk-config=wms-layer-attributes.json&smk-config=wms-layer-query.json)
+- `smk-config=wms-layer.json`
+- `smk-config=wms-layer-attributes.json`
+- `smk-config=wms-layer-query.json`
+
+
+### Result 8
+
+- The map fills browser window.
+- The window/tab has title 'SMK Default Map'.
+- These tools are available: directions, location, scale, search, query, and markup.
+- The base map is 'Topographic'.
+- The query tool is activated when the map loads.
+- The query is executed immediately.
+
+### Discussion 8
+
+The ad-hoc URL parameter query definitions only allow a subset of possible query structures.
+The ad-hoc URL parameter query also controls the tool active at startup, and uses a special configuration to execute query immediately.
+For this query, the conjunction could be 'and' or 'or', as there is only one predicate.
