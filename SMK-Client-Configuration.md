@@ -887,6 +887,7 @@ Use a select parameter to provide a value to the [query predicate](#layer-query-
 ### `choices` (Select Layer Query Parameter)
 `"choices"`: *Array[Object]* *(REQUIRED)*  
 An array of `{ title, value }` objects to populate a drop-down list.
+The `title` is optional.
 
 ## Select Unique Layer Query Parameter
 
