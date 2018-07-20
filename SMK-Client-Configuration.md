@@ -68,8 +68,9 @@ The viewer section of configuration controls general aspects of the map viewer i
 
 <pre>
 { "viewer": {  
-    <a href="#type-viewer"    >"type"</a>:     "leaflet",  
-    <a href="#basemap-viewer" >"baseMap"</a>:  "Topographic",  
+    <a href="#type-viewer"          >"type"</a>:          "leaflet",  
+    <a href="#basemap-viewer"       >"baseMap"</a>:       "Topographic",  
+    <a href="#clusterOption-viewer" >"clusterOption"</a>: { ... },  
     <a href="#location-viewer">"location"</a>: {  
         <a href="#locationextent-viewer">"extent"</a>: [ -139.1782, 47.6039, -110.3533, 60.5939 ],  
         <a href="#locationcenter-viewer">"center"</a>: [ -124.76575, 54.0989 ],  
@@ -98,6 +99,19 @@ One of these options:
 `"DarkGray"`,
 or
 `"Gray"`.
+
+### `clusterOption` (Viewer)
+`"clusterOption"`: *Object*  *(OPTIONAL)*  
+*This option only applies to the [leaflet viewer](#type-viewer).*
+
+A configuration object that is passed to the clustering object constructor.
+The options are [defined here](https://github.com/Leaflet/Leaflet.markercluster#all-options).
+One use for this configuration is to control if the convex hull of clusters is displayed, (default for this option is `false`):
+```
+{ "viewer": { "clusterOption" {
+    "showCoverageOnHover": true
+} } }
+```
 
 ### `location` (Viewer)
 `"location"`: *Object*  *(OPTIONAL)*  
