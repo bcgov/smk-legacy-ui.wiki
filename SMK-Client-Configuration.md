@@ -377,6 +377,7 @@ The object is a [style definition](#style-definition).
 
 Add a button to the toolbar, that shows a panel that lists all the layers configured for the map.
 It allows the user to hide or show any layer, and to see the layer legend.
+Use the [display](#display-layers-tool) property to organize the layers into folders and groups.
 
 <pre>
 { "tools": [ {
@@ -386,8 +387,13 @@ It allows the user to hide or show any layer, and to see the layer legend.
     <a href="#icon-tool"        >"icon"</a>:     <a href="https://material.io/tools/icons/?icon=layers" target="material">"layers"</a>,
     <a href="#order-tool"       >"order"</a>:    3,
     <a href="#position-tool"    >"position"</a>: "menu",
+    <a href="#display-layers-tool">"display"</a>:  [ ... ],
 } ] }
 </pre>
+
+### `display` (Layers Tool)
+`"display"`: *Array[Object]* *(OPTIONAL)*  
+A collection of [layer display](#layer-display-definition) objects.
 
 ## Location Tool
 
@@ -1295,3 +1301,107 @@ The size of the marker image, as array [ *`[WIDTH]`*, *`[HEIGHT]`* ].
 ### `markerOffset` (Style Definition)
 `"markerOffset"`: *Array[Integer]* *(OPTIONAL)*  
 The offset of the marker image from the origin, as array [ *`[OFFSET-X]`*, *`[OFFSET-Y]`* ].
+
+
+
+## Layer Display Definition
+
+The layer display defines how the layers configured for the map are organized when shown in the [`"layers"`](#layers-tool) tool).
+This configuration allows layers to be organized into folders, which can be nested arbitrarily.
+Layers can also be put together into groups, which behave as a single layer, and don't expose their internal structure to user.
+This configuration will also control the order in which layers are painted on the map, the top-most layer in this configuration is drawn on top of all other layers.
+
+There are 3 types of objects that make up the layer display definition:
+
+- [Display Layer](#display-layer)
+- [Display Folder](#display-folder)
+- [Display Group](#display-group)
+
+
+## Display Layer
+
+<pre>
+{
+    <a href="#layerid-display-layer"   >"layerId"</a>:   "layer1",
+    <a href="#title-display-layer"     >"title"</a>:     "Layer 1",
+    <a href="#isvisible-display-layer" >"isVisible"</a>: true,
+}
+</pre>
+
+### `layerId` (Display Layer)
+`"layerId"`: *String* *(REQUIRED)*  
+The id of a layer from the [layers](#layer) section of the configuration.
+
+### `title` (Display Layer)
+`"title"`: *String* *(OPTIONAL)*  
+The title to show for the layer. 
+Defaults to the title defined in the [layers](#layer) section.
+
+### `isVisible` (Display Layer)
+`"isVisible"`: *Boolean* *(OPTIONAL)*  
+If the layer is to be visible initially.
+Defaults to the isVisible flag defined in the [layers](#layer) section.
+
+
+## Display Folder
+
+<pre>
+{
+    <a href="#layerid-display-folder"   >"folderId"</a>:   "folder1",
+    <a href="#title-display-folder"     >"title"</a>:      "Folder 1",
+    <a href="#isvisible-display-folder" >"isVisible"</a>:  true,
+    <a href="#isexpanded-display-folder">"isExpanded"</a>: false,
+    <a href="#items-display-folder"     >"items"</a>:      [ ... ],
+}
+</pre>
+
+### `folderId` (Display Folder)
+`"folderId"`: *String* *(REQUIRED)*  
+The id of the folder, which must be unique.
+
+### `title` (Display Folder)
+`"title"`: *String* *(REQUIRED)*  
+The title to show for the folder. 
+
+### `isVisible` (Display Folder)
+`"isVisible"`: *Boolean* *(OPTIONAL)*  
+If the folder is to be visible initially.
+Default is `true`.
+
+### `isExpanded` (Display Folder)
+`"isExpanded"`: *Boolean* *(OPTIONAL)*  
+If the folder is to be expanded initially
+Default is `false`.
+
+### `items` (Display Folder)
+`"items"`: *Array[Object]* *(REQUIRED)*  
+The (layer display objects)[#layer-display-definition] that are contained in the folder.
+
+
+## Display Group
+
+<pre>
+{
+    <a href="#layerid-display-group"   >"groupId"</a>:    "group1",
+    <a href="#title-display-group"     >"title"</a>:      "Group 1",
+    <a href="#isvisible-display-group" >"isVisible"</a>:  true,
+    <a href="#items-display-group"     >"items"</a>:      [ ... ],
+}
+</pre>
+
+### `groupId` (Display Group)
+`"groupId"`: *String* *(REQUIRED)*  
+The id of the group, which must be unique.
+
+### `title` (Display Group)
+`"title"`: *String* *(REQUIRED)*  
+The title to show for the group. 
+
+### `isVisible` (Display Group)
+`"isVisible"`: *Boolean* *(OPTIONAL)*  
+If the group is to be visible initially.
+Default is `true`.
+
+### `items` (Display Group)
+`"items"`: *Array[Object]* *(REQUIRED)*  
+The (layer display objects)[#layer-display-definition] that are contained in the group.
