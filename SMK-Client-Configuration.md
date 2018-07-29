@@ -1,5 +1,5 @@
-# SMK Client Configuration
 
+# SMK Client Configuration
 This section presents a complete, annotated SMK map configuration.
 The configuration is presented as a [JSON](https://www.json.org/) structure, because that is how it is stored, and passed into the SMK client.
 
@@ -1328,15 +1328,20 @@ There are 3 types of objects that make up the layer display definition:
 
 <pre>
 {
-    <a href="#layerid-display-layer"   >"layerId"</a>:   "layer1",
+    <a href="#id-display-layer"        >"id"</a>:        "layer1",
+    <a href="#type-display-layer"      >"type"</a>:      "layer",
     <a href="#title-display-layer"     >"title"</a>:     "Layer 1",
     <a href="#isvisible-display-layer" >"isVisible"</a>: true,
 }
 </pre>
 
-### `layerId` (Display Layer)
-`"layerId"`: *String* *(REQUIRED)*  
+### `id` (Display Layer)
+`"id"`: *String* *(REQUIRED)*  
 The id of a layer from the [layers](#layer) section of the configuration.
+
+### `type` (Display Layer)
+`"type"`: *String* *(REQUIRED)*  
+The type must be `"layer"`.
 
 ### `title` (Display Layer)
 `"title"`: *String* *(OPTIONAL)*  
@@ -1353,7 +1358,8 @@ Defaults to the isVisible flag defined in the [layers](#layer) section.
 
 <pre>
 {
-    <a href="#layerid-display-folder"   >"folderId"</a>:   "folder1",
+    <a href="#id-display-folder"        >"id"</a>:         "folder1",
+    <a href="#type-display-folder"      >"type"</a>:       "folder",
     <a href="#title-display-folder"     >"title"</a>:      "Folder 1",
     <a href="#isvisible-display-folder" >"isVisible"</a>:  true,
     <a href="#isexpanded-display-folder">"isExpanded"</a>: false,
@@ -1361,9 +1367,13 @@ Defaults to the isVisible flag defined in the [layers](#layer) section.
 }
 </pre>
 
-### `folderId` (Display Folder)
-`"folderId"`: *String* *(REQUIRED)*  
+### `id` (Display Folder)
+`"id"`: *String* *(OPTIONAL)*  
 The id of the folder, which must be unique.
+
+### `type` (Display Folder)
+`"type"`: *String* *(REQUIRED)*  
+The type must be `"folder"`.
 
 ### `title` (Display Folder)
 `"title"`: *String* *(REQUIRED)*  
@@ -1388,16 +1398,21 @@ The (layer display objects)[#layer-display-definition] that are contained in the
 
 <pre>
 {
-    <a href="#layerid-display-group"   >"groupId"</a>:    "group1",
+    <a href="#id-display-group"        >"id"</a>:         "group1",
+    <a href="#type-display-group"      >"type"</a>:       "group",
     <a href="#title-display-group"     >"title"</a>:      "Group 1",
     <a href="#isvisible-display-group" >"isVisible"</a>:  true,
     <a href="#items-display-group"     >"items"</a>:      [ ... ],
 }
 </pre>
 
-### `groupId` (Display Group)
-`"groupId"`: *String* *(REQUIRED)*  
+### `id` (Display Group)
+`"id"`: *String* *(REQUIRED)*  
 The id of the group, which must be unique.
+
+### `type` (Display Group)
+`"type"`: *String* *(REQUIRED)*  
+The type must be `"group"`.
 
 ### `title` (Display Group)
 `"title"`: *String* *(REQUIRED)*  
