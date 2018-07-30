@@ -1391,7 +1391,7 @@ Default is `false`.
 
 ### `items` (Display Folder)
 `"items"`: *Array[Object]* *(REQUIRED)*  
-The (layer display objects)[#layer-display-definition] that are contained in the folder.
+The [layer display objects](#layer-display-definition) that are contained in the folder.
 
 
 ## Display Group
@@ -1407,7 +1407,7 @@ The (layer display objects)[#layer-display-definition] that are contained in the
 </pre>
 
 ### `id` (Display Group)
-`"id"`: *String* *(REQUIRED)*  
+`"id"`: *String* *(OPTIONAL)*  
 The id of the group, which must be unique.
 
 ### `type` (Display Group)
@@ -1425,4 +1425,4 @@ Default is `true`.
 
 ### `items` (Display Group)
 `"items"`: *Array[Object]* *(REQUIRED)*  
-The (layer display objects)[#layer-display-definition] that are contained in the group.
+The [layer display objects](#layer-display-definition) that are contained in the group.
